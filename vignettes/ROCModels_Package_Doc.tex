@@ -1,0 +1,2434 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Package `ROCModels'},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Package `ROCModels'}
+\author{}
+\date{\vspace{-2.5em}December 09, 2025}
+
+\begin{document}
+\maketitle
+
+\textbf{Type} Package\\
+\textbf{Title} ROCModels: ROC Models and AUC Estimation for diffrent
+models\\
+\textbf{Version} 1.0.0\\
+\textbf{Date} 2025-12-09\\
+\textbf{Encoding} UTF-8\\
+\textbf{Depends} R (\textgreater= 2.14)\\
+\textbf{Imports} ggplot2, kedd, dplyr, survival, nleqslv, HDInterval,
+MASS, doParallel, foreach, pbivnorm, nor1mix, parallel\\
+\textbf{Description} The receiver operating characteristic (ROC) curve
+is one of the most widely used tools for evaluating diagnostic and
+prognostic biomarkers across diverse scientific fields, particularly in
+medicine. Despite its ubiquity, ROC estimation and testing methods
+differ substantially in their assumptions and resulting curve
+properties. This package provides a unified framework for constructing,
+visualizing, and comparing parametric, nonparametric, semiparametric,
+and Bayesian ROC curves. `ROCModels' helps researchers identify and
+implement ROC inference methods most suitable for their data.\\
+\textbf{License} GPL\\
+\textbf{NeedsCompilation} yes\\
+\textbf{Author} Ruhul Ali Khan {[}cre, aut{]} (ORCID:
+\url{https://orcid.org/0000-0003-1173-8345}),\\
+\strut ~~~~Raja Nakka {[}aut{]},\\
+\strut ~~~~Musie Ghebremichael {[}aut{]}\\
+\textbf{Maintainer} Ruhul Ali Khan
+\textless{}\href{mailto:rkhan23@mgh.harvard.edu}{\nolinkurl{rkhan23@mgh.harvard.edu}}\textgreater,
+\textless{}\href{mailto:ruhulali.khan@gmail.com}{\nolinkurl{ruhulali.khan@gmail.com}}\textgreater{}\\
+\textbf{Repository} CRAN\\
+\textbf{Date/Publication} 2025-12-09 11:58:01 UTC
+
+\textbf{Contents}
+
+\begin{itemize}
+\tightlist
+\item
+  \hyperref[ROCModels-package]{ROCModels-package}
+\item
+  \hyperref[Data-format]{Data format}
+\item
+  \hyperref[DMDmodified]{DMDmodified}
+\item
+  \hyperref[AUC]{AUC}
+\item
+  \hyperref[empirical-empirical-roc]{empirical}
+\item
+  \hyperref[order-order-restricted-roc]{order}
+\item
+  \hyperref[norm_silver-norm_ucv-bi_silver-bi_ucv-kernel-densitybased-smooth-roc]{norm\_silver}
+\item
+  \hyperref[norm_silver-norm_ucv-bi_silver-bi_ucv-kernel-densitybased-smooth-roc]{norm\_ucv}
+\item
+  \hyperref[norm_silver-norm_ucv-bi_silver-bi_ucv-kernel-densitybased-smooth-roc]{bi\_silver}
+\item
+  \hyperref[norm_silver-norm_ucv-bi_silver-bi_ucv-kernel-densitybased-smooth-roc]{bi\_ucv}
+\item
+  \hyperref[binormal-binormal-roc-curve]{binormal}
+\item
+  \hyperref[biweibull-constant-shape-bi-weibull-roc-curve]{biweibull}
+\item
+  \hyperref[bigamma-bi-gamma-roc-curve]{bigamma}
+\item
+  \hyperref[lehmann]{lehmann}
+\item
+  \hyperref[bayesbiweibull-bayesian-bi-weibull-roc-curve]{bayesbiweibull}
+\item
+  \hyperref[dpm-roc-curve]{dpm}
+\item
+  \hyperref[bb-bayesian-bootstrap-roc-curve]{BB}
+\end{itemize}
+
+\phantomsection\label{TOC}
+
+\section*{}\label{ROCModels-package}
+\addcontentsline{toc}{section}{}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\texttt{ROCModels-package} ~~~~~~~~ ROCModels
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\textbf{Description}
+
+The receiver operating characteristic (ROC) curve is a fundamental tool
+for evaluating diagnostic and prognostic biomarkers, particularly in
+medical research. However, ROC estimation methods differ substantially
+in their underlying assumptions, statistical properties, and inferential
+objectives.
+
+The \texttt{ROCModels} package offers a unified framework for
+constructing, visualizing, and comparing ROC curves using a wide range
+of modeling approaches:
+
+\textbf{Nonparametric Methods}
+
+\begin{itemize}
+\item
+  \textbf{\hyperref[empirical-empirical-roc]{Empirical}}\\
+\item
+  \textbf{\hyperref[order-order-restricted-roc]{Order-restricted}}\\
+\item
+  \textbf{\hyperref[norm_silver-norm_ucv-bi_silver-bi_ucv-kernel-densitybased-smooth-roc]{Biweight
+  kernel with Silverman's bandwidth}}\\
+\item
+  \textbf{\hyperref[norm_silver-norm_ucv-bi_silver-bi_ucv-kernel-densitybased-smooth-roc]{Biweight
+  kernel with unbiased cross-validation (UCV) bandwidth}}\\
+\item
+  \textbf{\hyperref[norm_silver-norm_ucv-bi_silver-bi_ucv-kernel-densitybased-smooth-roc]{Gaussian
+  kernel with Silverman's bandwidth}}\\
+\item
+  \textbf{\hyperref[norm_silver-norm_ucv-bi_silver-bi_ucv-kernel-densitybased-smooth-roc]{Gaussian
+  kernel with UCV bandwidth}}
+\end{itemize}
+
+\textbf{Parametric Methods}
+
+\begin{itemize}
+\item
+  \textbf{\hyperref[binormal-binormal-roc-curve]{Binormal}}\\
+\item
+  \textbf{\hyperref[biweibull-constant-shape-bi-weibull-roc-curve]{Bi-Weibull}}\\
+\item
+  \textbf{\hyperref[bigamma-bi-gamma-roc-curve]{Bi-Gamma}}
+\end{itemize}
+
+\textbf{Semiparametric Method}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{\hyperref[lehmann]{Lehmann model}}
+\end{itemize}
+
+\textbf{Bayesian Methods}
+
+\begin{itemize}
+\item
+  \textbf{Parametric Bayesian}
+  (\hyperref[bayesbiweibull-bayesian-bi-weibull-roc-curve]{Bayesian
+  Bi-Weibull})
+\item
+  \textbf{Semiparametric Bayesian} (\hyperref[dpm-roc-curve]{Dirichlet
+  process mixture of normals})
+\item
+  \textbf{Nonparametric Bayesian}
+  (\hyperref[bb-bayesian-bootstrap-roc-curve]{Bayesian Bootstrap ROC
+  Curve})
+\end{itemize}
+
+\textbf{Except for the empirical and order-restricted estimators, all
+other methods produce smooth ROC curves.} This package helps researchers
+identify and implement inference methods most appropriate for their
+data, promoting transparent, reproducible, and methodologically rigorous
+ROC analysis. Alonzo, T. A., and Pepe, M. S. (2002) \textless doi:
+10.1093/biostatistics/3.3.421\textgreater, Andrews, D. F., and Herzberg,
+A. M. (1985) \textless doi: 10.1007/978-1-4612-5098-2\textgreater,
+Bamber, D. (1975) \textless doi:
+10.1016/0022-2496(75)90001-2\textgreater, Cox, D. R. (1972)
+\textless doi: 10.1111/j.2517-6161.1972.tb00899.x\textgreater, Cox, D. R. (1975)
+\textless doi: 10.1093/biomet/62.2.269\textgreater, DeLong, E. R.,
+DeLong, D. M., and Clarke-Pearson, D. L. (1988) \textless doi:
+10.2307/2531595\textgreater, Dorfman, D. D., and Alf, E. (1969)
+\textless doi: 10.1016/0022-2496(69)90019-4\textgreater, Dorfman, D. D.,
+Berbaum, K. S., and Metz, C. E. (1997) \textless doi:
+10.1016/s1076-6332(97)80013-x\textgreater, Erkanli, A., Sung, L., and
+Stamey, J. D. (2006) \textless doi: 10.1002/sim.2496\textgreater,
+Faraggi, D., and Reiser, B. (2002) \textless doi:
+10.1002/sim.1228\textgreater, Ghebremichael, M., and Habtemicael, S.
+(2018) \textless doi: 10.1080/02664763.2017.1420758\textgreater,
+Ghebremichael, M., and Michael, H. (2024) \textless doi:
+10.1080/03610918.2022.2032159\textgreater, Ghebremichael, M., Michael, H.,  Tubbs, J., and Paintsil, E. (2019) \textless doi: 10.3844/jmssp.2019.55.64\textgreater, Gönen,
+M., and Heller, G. (2010) \textless doi:
+10.1177/0272989X09360067\textgreater, Gopalakrishnan, V., Bose, E., Nair, U., Cheng, Y., and Ghebremichael, M. (2020)
+\textless doi: 10.1186/s12879-020-05458-w\textgreater, D. M., and Swets, J. A. \textless (1966, ISBN:0471324205)\textgreater, Gu, J., and
+Ghosal, S. (2009) \textless doi: 10.1016/j.jspi.2008.09.014\textgreater,
+Gu, Y., Ghosal, S., and Roy, A. (2008) \textless doi:
+10.1002/sim.3366\textgreater, Guidoum, A. C. (2020) \textless doi: 10.32614/CRAN.package.kedd\textgreater, \textless doi:
+10.48550/arXiv.2012.06102\textgreater, Guo, B. (2015) \textless https://d-scholarship.pitt.edu/23590/1/Guo_Ben_thesis_12-2014.pdf\textgreater, Hanley, J. A., and McNeil,
+B. J. (1982) \textless doi: 10.1148/radiology.143.1.7063747\textgreater,
+Hsieh, F., and Turnbull, B. W. (1996) \textless doi:
+10.1214/aos/1033066197\textgreater, Hussain, E. (2012) \textless doi:
+10.6000/1927-5129.2012.08.02.09\textgreater, Ishwaran, H., and James, L.
+F. (2002) \textless doi: 10.1198/106186002411\textgreater,
+Jokiel-Rokita, A., and Topolnicki, R. (2020) \textless doi:
+10.1016/j.csda.2019.106820\textgreater, Krzanowski, W. J., and Hand, D.
+J. (2009) \textless doi: 10.1201/9781439800225\textgreater, Kundu, D.,
+and Gupta, R. D. (2006) \textless doi:
+10.1109/TR.2006.874918\textgreater, Lloyd, C. J. (1998) \textless doi:
+10.1080/01621459.1998.10473797\textgreater, Lehmann, E. L. (1953)
+\textless doi: 10.1214/aoms/1177729080\textgreater, Metz, C. E., Herman,
+B. A., and Shen, J. H. (1998) \textless doi:
+10.1002/(SICI)1097-0258(19980515)17:9\%3C1033::AID-SIM784\%3E3.0.CO;2-Z\textgreater,
+Pepe, M. S. (2003) \textless doi:
+10.1093/oso/9780198509844.001.0001\textgreater, Pundir, S., and Amala,
+R. (2014) \textless doi: 10.22237/jmasm/1398917940\textgreater,
+Silverman, B. W. (2018) \textless doi:
+10.1201/9781315140919\textgreater, Yeo, I. K., and Johnson, R. A. (2000)
+\textless doi: 10.1093/biomet/87.4.954\textgreater, Zhou, X. H.,
+McClish, D. K., and Obuchowski, N. A. (2009) \textless doi:
+10.1002/9780470906514\textgreater, Zou, K. H., Hall, W. J., and Shapiro,
+D. E. (1997) \textless doi:
+10.1002/(SICI)1097-0258(19971015)16:19\%3C2143::AID-SIM655\%3E3.0.CO;2-3\textgreater.
+
+\textbf{Details}
+
+The core functionality of the \texttt{ROCModels} package centers around
+the \texttt{AUC()} function, which computes the area under the ROC curve
+(AUC), its confidence interval (CI), and generates the corresponding ROC
+curve.
+
+Users can choose from a wide variety of modeling approaches, as outlined
+in the description above. These include parametric, nonparametric,
+semiparametric, and Bayesian methods. Within each modeling framework,
+the package supports multiple options for constructing ROC curves and
+selecting appropriate confidence interval techniques.
+
+Subsequent sections of this documentation provide detailed mathematical
+formulations, implementation specifications, and code examples for each
+modeling approach and supported CI method.
+
+This flexibility allows researchers to tailor ROC estimation and
+inference to the specific characteristics of their data and scientific
+objectives, promoting transparent, reproducible, and methodologically
+sound analysis.
+
+\textbf{Authors} Ruhul Ali Khan, Raja Nakka, Musie Ghebremichael.
+Maintainer: Ruhul Ali Khan
+\textless{}\href{mailto:rkhan23@mgh.harvard.edu}{\nolinkurl{rkhan23@mgh.harvard.edu}}\textgreater,
+\textless{}\href{mailto:ruhulali.khan@gmail.com}{\nolinkurl{ruhulali.khan@gmail.com}}\textgreater{}
+
+\textbf{Abbreviations}
+
+The following abbreviations are employed extensively in this package:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{ROC}: receiver operating characteristic\\
+\item
+  \textbf{AUC}: area under the ROC curve\\
+\item
+  \textbf{TPR}: True Positive Rate or Sensitivity
+\item
+  \textbf{FPR}: False Positive Rate or 1--Specificity
+\item
+  \textbf{PDF}: Probability Density Function
+\item
+  \textbf{CDF}: Cumulative Distribution Function
+\item
+  \textbf{SE}: Standard Error
+\item
+  \textbf{CI}: Confidence Interval (frequentist) or Credible Interval
+  (Bayesian)
+\item
+  \textbf{KDE}: Kernel Density Estimation
+\item
+  \textbf{HPD}: Highest Posterior Density
+\item
+  \textbf{BB}: Bayesian Bootstrap
+\item
+  \textbf{DPM}: Dirichlet Process Mixture
+\item
+  \textbf{IG}: Inverse-Gamma distribution
+\item
+  \textbf{PH}: Proportional Hazards model
+\item
+  \textbf{MCMC}: Markov Chain Monte Carlo
+\item
+  \textbf{MLE}: Maximum Likelihood Estimation
+\item
+  \textbf{MH}: Metropolis--Hastings
+\item
+  \textbf{Boot-p}: Bootstrap percentile
+\end{itemize}
+
+\textbf{References}
+
+Alonzo, T. A., \& Pepe, M. S. (2002). Distribution-free ROC analysis
+using binary regression techniques. \emph{Biostatistics}, \textbf{3}(3),
+421--432. \url{https://doi.org/10.1093/biostatistics/3.3.421}
+
+Andrews, D. F., \& Herzberg, A. M. (1985). \emph{Data: A Collection of
+Problems from Many Fields for the Student and Research Worker}.
+Springer-Verlag, Berlin. \url{https://doi.org/10.1007/978-1-4612-5098-2}
+
+Bamber, D. (1975). The area above the ordinal dominance graph and the
+area below the receiver operating characteristic graph. \emph{Journal of
+Mathematical Psychology}, \textbf{12}(4), 387--415.
+\url{https://doi.org/10.1016/0022-2496(75)90001-2}
+
+Cox, D. R. (1972). Regression models and life-tables. \emph{Journal of
+the Royal Statistical Society: Series B}, \textbf{34}, 187--220.
+\url{https://doi.org/10.1111/j.2517-6161.1972.tb00899.x}
+
+Cox, D. R. (1975). Partial likelihood. \emph{Biometrika}, \textbf{62},
+269--276. \url{https://doi.org/10.1093/biomet/62.2.269}
+
+Daniel, F., Ooi, H., Calaway, R., Microsoft, \& Weston, S. (2022).
+\emph{doParallel: Foreach Parallel Adaptor for the `parallel' Package}.
+R package version 1.0.17.
+\url{https://CRAN.R-project.org/package=doParallel}
+
+Daniel, F., Ooi, H., Calaway, R., Microsoft, \& Weston, S. (2022).
+\emph{foreach: Provides Foreach Looping Construct for R}. R package
+version 1.5.2. \url{https://CRAN.R-project.org/package=foreach}
+
+DeLong, E. R., DeLong, D. M., \& Clarke-Pearson, D. L. (1988). Comparing
+the areas under two or more correlated receiver operating characteristic
+curves: a nonparametric approach. \emph{Biometrics}, \textbf{44}(3),
+837--845. \url{https://doi.org/10.2307/2531595}
+
+Dorfman, D. D., \& Alf, E. (1969). Maximum-likelihood estimation of
+parameters of signal-detection theory and determination of confidence
+intervals-rating method data. \emph{Journal of Mathematical Psychology},
+\textbf{6}, 487--496. \url{https://doi.org/10.1016/0022-2496(69)90019-4}
+
+Dorfman, D. D., Berbaum, K. S., \& Metz, C. E. (1997). Proper receiver
+operating characteristic analysis: The bigamma model. \emph{Academic
+Radiology}, \textbf{4}, 138--149.
+\url{https://doi.org/10.1016/s1076-6332(97)80013-x}
+
+Erkanli, A., Sung, L., \& Stamey, J. D. (2006). Bayesian semi-parametric
+ROC curve estimation. \emph{Statistics in Medicine}, \textbf{25},
+3905--3928. \url{https://doi.org/10.1002/sim.2496}
+
+Faraggi, D., \& Reiser, B. (2002). Estimation of the area under the ROC
+curve. \emph{Statistics in Medicine}, \textbf{21}, 3093--3106.
+\url{https://doi.org/10.1002/sim.1228}
+
+Ghebremichael, M., \& Habtemicael, S. (2018). Effect of tuberculosis on
+immune restoration among HIV-infected patients receiving antiretroviral
+therapy. \emph{Journal of Applied Statistics}, \textbf{45}(13),
+2357--2364. \url{https://doi.org/10.1080/02664763.2017.1420758}
+
+Ghebremichael, M., \& Michael, H. (2024). Comparison of the binormal and
+Lehmann receiver operating characteristic curves. \emph{Communications
+in Statistics---Simulation and Computation}, \textbf{53}(2), 772--785.
+\url{https://doi.org/10.1080/03610918.2022.2032159}
+
+Ghebremichael, M., Michael, H.,  Tubbs, J., \& Paintsil, E. (2019). Comparing the diagnostic accuracy of
+CD4+ T-lymphocyte count and percent as surrogate markers of pediatric
+HIV disease. \emph{Journal of Mathematics and Statistics},
+\textbf{15}(1), 55--64. \url{https://doi.org/10.3844/jmssp.2019.55.64}
+
+Gönen, M., \& Heller, G. (2010). Lehmann family of ROC curves.
+\emph{Medical Decision Making}, \textbf{30}(4), 509--517.
+\url{https://doi.org/10.1177/0272989X09360067}
+
+Gopalakrishnan, V., Bose, E., Nair, U., Cheng, Y., \& Ghebremichael, M. (2020). Pre-HAART CD4+ T-lymphocytes as
+biomarkers of post-HAART immune recovery in HIV-infected children with
+or without TB co-infection. \emph{BMC Infectious Diseases}, \textbf{20},
+1--8. \url{https://doi.org/10.1186/s12879-020-05458-w}
+
+Green, D. M., \& Swets, J. A. (1966). \emph{Signal Detection Theory and
+Psychophysics}, Vol. 1., ISBN:0471324205, Wiley, New York.
+\url{https://api.semanticscholar.org/CorpusID:117959845}
+
+Gu, J., \& Ghosal, S. (2009). Bayesian ROC curve estimation under
+binormality using a rank likelihood. \emph{Journal of Statistical
+Planning and Inference}, \textbf{139}(6), 2076--2083.
+\url{https://doi.org/10.1016/j.jspi.2008.09.014}
+
+Gu, Y., Ghosal, S., \& Roy, A. (2008). Bayesian bootstrap for ROC curve
+estimation. \emph{Bayesian Analysis}, \textbf{3}(3), 659--676.
+\url{https://doi.org/10.1002/sim.3366}
+
+Guidoum, A. C. (2020). \emph{kedd: Kernel Estimator and Bandwidth
+Selection for Density and Its Derivatives}. R package.\\
+CRAN DOI:
+\href{https://CRAN.R-project.org/package=kedd}{10.32614/CRAN.package.kedd}\\
+arXiv preprint: \url{https://doi.org/10.32614/CRAN.package.kedd}
+
+Guo, B. (2015). \emph{On the effect of improperness of binormal ROC
+curves for estimating full area under the curve}. PhD Thesis, University
+of Pittsburgh. \url{https://d-scholarship.pitt.edu/23590/1/Guo_Ben_thesis_12-2014.pdf}
+
+Hanley, J. A., \& McNeil, B. J. (1982). The meaning and use of the area
+under a receiver operating characteristic (ROC) curve. \emph{Radiology},
+\textbf{143}(1), 29--36.
+\url{https://doi.org/10.1148/radiology.143.1.7063747}
+
+Hasselman, B. (2022). \emph{nleqslv: Solve Systems of Nonlinear
+Equations}. R package version 3.3.5.
+\url{https://CRAN.R-project.org/package=nleqslv}
+
+Hsieh, F., \& Turnbull, B. W. (1996). Nonparametric and semiparametric
+estimation of the ROC curve. \emph{Annals of Statistics},
+\textbf{24}(1), 25--40. \url{https://doi.org/10.1214/aos/1033066197}
+
+Hussain, E. (2012). The Bi-Gamma ROC Curve in a Straightforward Manner.
+\emph{Journal of Basic and Applied Sciences}, \textbf{8}(2).
+\url{https://doi.org/10.6000/1927-5129.2012.08.02.09}
+
+Ishwaran, H., \& James, L. F. (2002). Approximate Dirichlet process
+computing in finite normal mixtures. \emph{Journal of Computational and
+Graphical Statistics}, \textbf{11}(3), 508--532.
+\url{https://doi.org/10.1198/106186002411}
+
+Jokiel-Rokita, A., \& Topolnicki, R. (2020). Estimation of the ROC curve
+from the Lehmann family. \emph{Computational Statistics \& Data
+Analysis}, \textbf{142}, 106820.
+\url{https://doi.org/10.1016/j.csda.2019.106820}
+
+Kenkel. B., Genz, A. (2015). \emph{pbivnorm: Vectorized Computation of
+the Bivariate Normal Probabilities}. R package version 0.6.0.
+\url{https://CRAN.R-project.org/package=pbivnorm}
+
+Krzanowski, W. J., \& Hand, D. J. (2009). \emph{ROC Curves for
+Continuous Data}. CRC Press. \url{https://doi.org/10.1201/9781439800225}
+
+Kundu, D., \& Gupta, R. D. (2006). Estimation of \(P[Y < X]\) for
+Weibull distributions. \emph{IEEE Transactions on Reliability},
+\textbf{55}(2), 270--280. \url{https://doi.org/10.1109/TR.2006.874918}
+
+Lloyd, C. J. (1998). Using smoothed receiver operating characteristic
+curves to summarize and compare diagnostic systems. \emph{Journal of the
+American Statistical Association}, \textbf{93}(444), 1356--1364.
+\url{https://doi.org/10.1080/01621459.1998.10473797}
+
+Lehmann, E. L. (1953). The power of rank tests. \emph{Annals of
+Mathematical Statistics}, \textbf{24}, 23--43.
+\url{https://doi.org/10.1214/aoms/1177729080}
+
+Maechler, M. (2024). \emph{nor1mix: Normal Mixture Models with One
+Unknown Component}. R package version 1.2-3.
+\url{https://CRAN.R-project.org/package=nor1mix}
+
+Metz, C. E., Herman, B. A., \& Shen, J. H. (1998). Maximum likelihood
+estimation of receiver operating characteristic (ROC) curves from
+continuously-distributed data. \emph{Statistics in Medicine},
+\textbf{17}, 1033--1053.
+\url{https://doi.org/10.1002/(SICI)1097-0258(19980515)17:9%3C1033::AID-SIM784%3E3.0.CO;2-Z}
+
+Ngumbang, J., Meredith, M., \& Kruschke, J. K. (2023). \emph{HDInterval:
+Highest (Posterior) Density Intervals}. R package version 0.2.5.
+\url{https://CRAN.R-project.org/package=HDInterval}
+
+Pepe, M. S. (2003). \emph{The Statistical Evaluation of Medical Tests
+for Classification and Prediction}. Oxford University Press.
+\url{https://doi.org/10.1093/oso/9780198509844.001.0001}
+
+Pundir, S., \& Amala, R. (2014). Evaluation of area under the constant
+shape bi-Weibull ROC curve. \emph{Journal of Modern Applied Statistical
+Methods}, \textbf{13}(1), 20.
+\url{https://doi.org/10.22237/jmasm/1398917940}
+
+R Core Team (2023). \emph{parallel: Support for Parallel Computation in
+R}. Part of R base distribution.
+\url{https://stat.ethz.ch/R-manual/R-devel/library/parallel/doc/parallel.pdf}
+
+Silverman, B. W. (2018). \emph{Density Estimation for Statistics and
+Data Analysis}. Chapman \& Hall/CRC.
+\url{https://doi.org/10.1201/9781315140919}
+
+Therneau, T. M. (2023). \emph{A Package for Survival Analysis in R}. R
+package version 3.5-7. \url{https://CRAN.R-project.org/package=survival}
+
+Wickham, H. (2016). \emph{ggplot2: Elegant Graphics for Data Analysis}.
+Springer-Verlag, New York. ISBN 978-3-319-24277-4.
+\url{https://ggplot2.tidyverse.org}
+
+Wickham, H., François, R., Henry, L., Müller, K. \& Vaughan, D. (2023).
+\emph{dplyr: A Grammar of Data Manipulation}. R package version 1.1.3.
+\url{https://CRAN.R-project.org/package=dplyr}
+
+Yeo, I. K., \& Johnson, R. A. (2000). A new family of power
+transformations to improve normality or symmetry. \emph{Biometrika},
+\textbf{87}(4), 954--959. \url{https://doi.org/10.1093/biomet/87.4.954}
+
+Zhou, X. H., McClish, D. K., \& Obuchowski, N. A. (2009).
+\emph{Statistical Methods in Diagnostic Medicine}. John Wiley \& Sons.
+\url{https://doi.org/10.1002/9780470906514}
+
+Zou, K. H., Hall, W. J., \& Shapiro, D. E. (1997). Smooth nonparametric
+receiver operating characteristic (ROC) curves for continuous data.
+\emph{Statistics in Medicine}, \textbf{16}, 2143--2156.
+\url{https://doi.org/10.1002/(SICI)1097-0258(19971015)16:19%3C2143::AID-SIM655%3E3.0.CO;2-3}
+
+\textbf{Installation}
+
+To install the \texttt{ROCModels} package, ensure your R session is
+connected to the internet. Then, run the following command in the R
+console:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{install.packages}\NormalTok{(}\StringTok{"ROCModels"}\NormalTok{) }
+\end{Highlighting}
+\end{Shaded}
+
+Then load the package in R:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(ROCModels)}
+\end{Highlighting}
+\end{Shaded}
+
+From this point, the examples below assume that \textbf{ROCModels} is
+loaded.
+
+\section*{}\label{Data-format}
+\addcontentsline{toc}{section}{}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\texttt{Data\ Format} ~~~~~~~~ Preparing Your Dataset for Use with
+\texttt{ROCModels}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+Before using the package, it is essential to format your dataset
+according to the following guidelines.
+
+The main function, \texttt{AUC()}, requires a data frame named
+\texttt{data} that contains exactly \textbf{two columns}:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{biomarker}: Numeric values representing the diagnostic
+  marker.\\
+\item
+  \texttt{status}: Disease status encoded as a character or factor with
+  two levels:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{"0"} for \textbf{non-diseased} individuals (controls)\\
+  \item
+    \texttt{"1"} for \textbf{diseased} individuals (cases)
+  \end{itemize}
+\end{itemize}
+
+These column names and coding conventions must be followed precisely to
+ensure compatibility with the package's functions.
+
+\section*{}\label{DMDmodified}
+\addcontentsline{toc}{section}{}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\texttt{DMDmodified} ~~~~~~~~ Default Dataset
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+This package includes a built-in dataset to show immediate
+functionality. This dataset comprises 209 records from female
+individuals assessed for potential carrier status of Duchenne Muscular
+Dystrophy (DMD). Among them, 75 are identified as carriers and 134 as
+non-carriers. The dataset includes demographic information and
+biochemical measurements from four serum markers commonly used in
+clinical screening, which may show elevated levels in carriers despite
+the absence of symptoms.
+
+\textbf{Variables}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{OBS}: Observation index\\
+\item
+  \textbf{HospID}: Hospital identification code\\
+\item
+  \textbf{AGE}: Age in years\\
+\item
+  \textbf{M}: Month of examination\\
+\item
+  \textbf{Y}: Year of examination\\
+\item
+  \textbf{CK}: Creatine kinase (default biomarker)\\
+\item
+  \textbf{H}: Hemopexin\\
+\item
+  \textbf{PK}: Pyruvate kinase\\
+\item
+  \textbf{LD}: Lactate dehydrogenase\\
+\item
+  \textbf{Class}: Diagnostic label with two levels --- ``carrier''
+  (positive) and ``normal'' (negative)
+\end{itemize}
+
+For demonstration purposes, we have filtered the original dataset to
+focus specifically on the \textbf{CK} biomarker. In this modified
+version, \textbf{CK} is treated as biomarker, and the \textbf{Class}
+column serves as the status indicator with \textbf{levels \texttt{"0"}
+and \texttt{"1"}} (\texttt{"0"} denotes the \textbf{normal}
+(non‑diseased or controls) and \texttt{"1"} denotes the \textbf{carrier}
+cases. (diseased)).
+
+This curated dataset is included in the package under the name
+\texttt{DMDmodified} for illustration purpose.This dataset follows the
+required data format for the package.
+
+\textbf{Reference}
+
+\begin{itemize}
+\tightlist
+\item
+  Andrews, D. F., \& Herzberg, A. M. (1985). \emph{Data: A Collection of
+  Problems from Many Fields for the Student and Research Worker}.
+  Springer-Verlag, Berlin.
+  \url{https://doi.org/10.1007/978-1-4612-5098-2}
+\end{itemize}
+
+\section*{}\label{AUC}
+\addcontentsline{toc}{section}{}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\texttt{AUC} ~~~~~~~~ Compute the Area Under the ROC Curve and Plot the
+ROC Curve
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\textbf{Details}
+
+The \texttt{AUC()} function is the central component of the
+\texttt{ROCModels} package. It calculates the area under the ROC curve
+(AUC), estimates its confidence interval (CI), and produces the
+corresponding ROC plot.
+
+\textbf{Usage}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{AUC}\NormalTok{(}
+\NormalTok{  data,}
+\NormalTok{  method,}
+  \AttributeTok{ci        =} \ConstantTok{TRUE}\NormalTok{,}
+  \AttributeTok{ci\_method =} \StringTok{"delong"}\NormalTok{,}
+  \AttributeTok{siglevel  =} \FloatTok{0.05}\NormalTok{,}
+  \AttributeTok{boot\_iter =} \DecValTok{1000}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Arguments}
+
+\begin{itemize}
+\item
+  \texttt{data}\strut \\
+  A data frame containing two columns:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{biomarker}: numeric values representing the diagnostic
+    marker\\
+  \item
+    \texttt{status}: character or factor with levels \texttt{"0"}
+    (controls) and \texttt{"1"} (cases)
+  \end{itemize}
+\item
+  \texttt{method}\strut \\
+  A character string specifying the ROC/AUC modeling approach. Supported
+  options include:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{"empirical"} -- empirical ROC,
+  \item
+    \texttt{"order"} -- ROC curve under \textbf{stochastic order
+    constraints},
+  \item
+    \texttt{"norm\_silver"} -- kernel ROC with \textbf{normal kernel}
+    and \textbf{Silverman} bandwidth,
+  \item
+    \texttt{"norm\_ucv"} -- kernel ROC with \textbf{normal kernel} and
+    \textbf{UCV} bandwidth,
+  \item
+    \texttt{"bi\_silver"} -- kernel ROC with \textbf{biweight kernel}
+    and \textbf{Silverman} bandwidth,
+  \item
+    \texttt{"bi\_ucv"} -- kernel ROC with \textbf{biweight kernel} and
+    \textbf{UCV} bandwidth,
+  \item
+    \texttt{"binormal"} -- classical binormal ROC model,
+  \item
+    \texttt{"biweibull"} -- parametric \textbf{bi‑Weibull} ROC,
+  \item
+    \texttt{"bigamma"} -- parametric ROC assuming gamma distributions,
+  \item
+    \texttt{"lehmann"} -- ROC under the Lehmann alternative,
+  \item
+    \texttt{"bayesbiweibull"} -- \textbf{Bayesian bi‑Weibull} ROC
+    (MCMC‑based),
+  \item
+    \texttt{"BB"} -- \textbf{Bayesian bootstrap} ROC,
+  \item
+    \texttt{"dpm"} -- \textbf{Dirichlet process mixture} based ROC.
+  \end{itemize}
+\end{itemize}
+
+Method names are case-sensitive and must match exactly. Each method is
+described in detail in later sections.
+
+\begin{itemize}
+\item
+  \texttt{ci}\strut \\
+  Logical. If \texttt{TRUE} (default), the function computes confidence
+  intervals for the AUC (and, in some models, credible intervals for
+  Bayesian methods).
+\item
+  \texttt{ci\_method}\strut \\
+  Specifies the type of interval estimation:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{"delong"} -- DeLong's variance-based normal approximation\\
+  \item
+    \texttt{"bootstrap"} -- nonparametric bootstrap interval\\
+  \item
+    \texttt{"hm"} -- Hanley--McNeil variance-based interval\\
+  \item
+    \texttt{"mle"} -- likelihood-based interval\\
+  \item
+    \texttt{"all"} -- computes all applicable interval types for the
+    selected method
+  \end{itemize}
+\end{itemize}
+
+Not all CI methods are compatible with every model. Each method has a
+default CI approach, and compatibility will be discussed in the
+corresponding documentation sections.
+
+\begin{itemize}
+\item
+  \texttt{siglevel}\strut \\
+  Significance level \(\alpha\) for the confidence interval.\\
+  The corresponding confidence level is \(1 - \alpha\). For example,
+  \texttt{siglevel\ =\ 0.05} yields a 95\% interval.
+\item
+  \texttt{boot\_iter}\strut \\
+  Number of bootstrap resamples used only when
+  \texttt{ci\_method\ =\ "bootstrap"} or when \texttt{"all"} is
+  requested. Larger values give more stable intervals but increase
+  computation time. This option is applicable only when the confidence
+  interval is computed using the bootstrap method.
+\end{itemize}
+
+\textbf{Value}
+
+The primary behavior of the \texttt{AUC()} function is to:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Display the \textbf{AUC estimate}
+\item
+  Print one or more \textbf{confidence intervals}
+\item
+  Return a \textbf{ggplot object} visualizing the ROC curve for the
+  selected method
+\end{enumerate}
+
+The exact structure of the returned object may vary depending on the
+chosen model. For typical usage:
+
+\begin{itemize}
+\tightlist
+\item
+  Use \texttt{AUC()\$summary} to access the printed output\\
+\item
+  Use \texttt{AUC()\$plot} to retrieve the ROC curve visualization
+\end{itemize}
+
+\textbf{Examples}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Import well formated dataset}
+\FunctionTok{data}\NormalTok{(DMDmodified) }
+\CommentTok{\# Calculate AUC summary and ROC plot}
+\NormalTok{auc }\OtherTok{\textless{}{-}} \FunctionTok{AUC}\NormalTok{(}
+  \AttributeTok{data=}\NormalTok{DMDmodified,}
+  \AttributeTok{method =} \StringTok{"empirical"}\NormalTok{,}
+  \AttributeTok{ci        =} \ConstantTok{TRUE}
+\NormalTok{)}
+\CommentTok{\# Get the AUC summary}
+\NormalTok{auc}\SpecialCharTok{$}\NormalTok{summary}
+\CommentTok{\# Get the ROC plot}
+\NormalTok{auc}\SpecialCharTok{$}\NormalTok{plot}
+\end{Highlighting}
+\end{Shaded}
+
+Next we describe, at a high level, the methods invoked by the
+\texttt{method} argument.
+
+\section*{}\label{empirical-empirical-roc}
+\addcontentsline{toc}{section}{}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\texttt{empirical} ~~~~~~~~ Empirical ROC
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+To apply this method, set \texttt{method\ =\ "empirical"} in the
+\texttt{AUC()} function. The following options are available for
+\texttt{ci\_method}:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{"delong"} -- DeLong's variance-based normal approximation\\
+\item
+  \texttt{"bootstrap"} -- nonparametric bootstrap percentile method\\
+\item
+  \texttt{"hm"} -- Hanley--McNeil variance-based interval\\
+\item
+  \texttt{"all"} -- computes all applicable interval types for the
+  selected method
+\end{itemize}
+
+\textbf{Usage}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{AUC}\NormalTok{(}
+  \AttributeTok{data      =}\NormalTok{ data,}
+  \AttributeTok{method    =} \StringTok{"empirical"}\NormalTok{,}
+  \AttributeTok{ci        =} \ConstantTok{TRUE}\NormalTok{,}
+  \AttributeTok{ci\_method =} \StringTok{"delong"}\NormalTok{,}
+  \AttributeTok{siglevel  =} \FloatTok{0.05}\NormalTok{,}
+  \AttributeTok{boot\_iter =} \DecValTok{1000}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Description}
+
+The empirical ROC method is a fully nonparametric approach that makes
+\textbf{no assumptions about the underlying distribution} of the
+biomarker in either group. It is based on the Mann--Whitney U statistic,
+including adjustments for tied values, and provides a widely accepted
+estimate of both the ROC curve and the AUC.
+
+The empirical ROC curve is defined as:
+
+\[
+ROC_{\text{emp}}(t) = 1 - G_n\left(F_m^{-1}(1 - t)\right), \quad \text{for } 0 < t < 1
+\]
+
+where \(F_m\) and \(G_n\) are empirical estimator. The corresponding AUC
+estimator is:
+
+\[
+\widehat{\mathrm{AUC}}_{\text{emp}} =
+  \frac{1}{mn} \sum_{i=1}^m \sum_{j=1}^n
+  \left[ I(X_i < Y_j) + \frac{1}{2} I(X_i = Y_j) \right]
+\]
+
+where \(X_1, \dots, X_m\) are biomarker values from controls and
+\(Y_1, \dots, Y_n\) are from cases.
+
+\textbf{This method produces a jagged, step-like ROC curve. For small
+datasets, the curve may appear more irregular and less stable.}
+
+\textbf{Example}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Load the formatted dataset}
+\FunctionTok{data}\NormalTok{(DMDmodified)}
+
+\CommentTok{\# Compute AUC summary and ROC plot}
+\NormalTok{auc }\OtherTok{\textless{}{-}} \FunctionTok{AUC}\NormalTok{(}
+  \AttributeTok{data      =}\NormalTok{ DMDmodified,}
+  \AttributeTok{method    =} \StringTok{"empirical"}\NormalTok{,}
+  \AttributeTok{ci        =} \ConstantTok{TRUE}\NormalTok{,}
+  \AttributeTok{ci\_method =} \StringTok{"delong"}\NormalTok{,}
+  \AttributeTok{siglevel  =} \FloatTok{0.05}\NormalTok{,}
+  \AttributeTok{boot\_iter =} \DecValTok{1000}
+\NormalTok{)}
+
+\CommentTok{\# Display AUC summary}
+\NormalTok{auc}\SpecialCharTok{$}\NormalTok{summary}
+
+\CommentTok{\# Display ROC plot}
+\NormalTok{auc}\SpecialCharTok{$}\NormalTok{plot}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{References}
+
+\begin{itemize}
+\item
+  Bamber, D. (1975). The area above the ordinal dominance graph and the
+  area below the receiver operating characteristic graph. \emph{Journal
+  of Mathematical Psychology}, \textbf{12}(4), 387--415.
+  \url{https://doi.org/10.1016/0022-2496(75)90001-2}
+\item
+  DeLong, E. R., DeLong, D. M., \& Clarke-Pearson, D. L. (1988).
+  Comparing the areas under two or more correlated receiver operating
+  characteristic curves: a nonparametric approach. \emph{Biometrics},
+  \textbf{44}(3), 837--845. \url{https://doi.org/10.2307/2531595}
+\item
+  Hanley, J. A., \& McNeil, B. J. (1982). The meaning and use of the
+  area under a receiver operating characteristic (ROC) curve.
+  \emph{Radiology}, \textbf{143}(1), 29--36.
+  \url{https://doi.org/10.1148/radiology.143.1.7063747}
+\item
+  Hsieh, F., \& Turnbull, B. W. (1996). Nonparametric and semiparametric
+  estimation of the ROC curve. \emph{Annals of Statistics},
+  \textbf{24}(1), 25--40. \url{https://doi.org/10.1214/aos/1033066197}
+\item
+  Pepe, M. S. (2003). \emph{The Statistical Evaluation of Medical Tests
+  for Classification and Prediction}. Oxford University Press.
+  \url{https://doi.org/10.1093/oso/9780198509844.001.0001}
+\end{itemize}
+
+\section*{}\label{order-order-restricted-roc}
+\addcontentsline{toc}{section}{}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{\texorpdfstring{\texttt{order} ~~~~~~~~ Order-Restricted
+ROC}{order ~~~~~~~~ Order-Restricted ROC}}\label{order-order-restricted-roc-1}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+To apply this method, set \texttt{method\ =\ "order"} in the
+\texttt{AUC()} function. The following options are available for
+\texttt{ci\_method}:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{"bootstrap"} -- nonparametric bootstrap percentile interval
+  (recommended default)
+\item
+  \texttt{"delong"} -- DeLong's variance-based normal approximation
+  (large samples)
+\item
+  \texttt{"hm"} -- Hanley--McNeil variance-based interval (large
+  samples)
+\item
+  \texttt{"all"} -- computes all applicable interval types for the
+  selected method
+\end{itemize}
+
+\textbf{Usage}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{AUC}\NormalTok{(}
+  \AttributeTok{data      =}\NormalTok{ data,}
+  \AttributeTok{method    =} \StringTok{"order"}\NormalTok{,}
+  \AttributeTok{ci        =} \ConstantTok{TRUE}\NormalTok{,}
+  \AttributeTok{ci\_method =} \StringTok{"bootstrap"}\NormalTok{,}
+  \AttributeTok{siglevel  =} \FloatTok{0.05}\NormalTok{,}
+  \AttributeTok{boot\_iter =} \DecValTok{1000}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Description}
+
+For a useful binary classifier, the true positive rate (TPR) should be
+greater than or equal to the false positive rate (FPR) across all
+thresholds. Geometrically, this places the ROC curve always on or above
+the diagonal, with the AUC lying between 0.5 (random allocation) and 1
+(perfect classification). In practice, however, the empirical
+distribution functions \(F_m\) and \(G_n\) obtained from finite samples
+may not respect this order due to sampling variability. To address this,
+order-restricted ROC methods enforce
+\(\overline{G}_n(u) \ge \overline{F}_m(u)\) constraints that are
+biologically or theoretically reasonable, leading to smoother, more
+stable ROC curves and more accurate AUC estimates.
+
+Under the order restriction framework, Jokiel-Rokita and Topolnicki
+(2020) extended the methodology to ROC estimation. Let \(F_m\) and
+\(G_n\) be the empirical distribution functions of the controls and
+cases, respectively. Define the empirical distribution based on the
+combined samples \[
+P_{mn}(t) = \frac{m}{m+n} F_m(t) + \frac{n}{m+n} G_n(t),
+\] and the order-restricted estimators \[
+F_{mn}(t) = \max\{ F_m(t), P_{mn}(t) \}, \qquad
+G_{mn}(t) = \min\{ G_n(t), P_{mn}(t) \}.
+\] The order-restricted ROC curve is then defined by \[
+ROC_{\text{or}}(t) = 1 - G_{mn}\left( F_{mn}^{-1}(1 - t) \right), \quad 0 < t < 1,
+\] where \(F_{mn}^{-1}\) denotes inverse of \(F_{mn}\). The area under
+the order-restricted ROC curve is defined as \[
+\widehat{\mathrm{AUC}}_{\text{or}} = \int_0^1 {ROC}_{\text{or}}(t), dt,
+\] where \({ROC}_{\text{or}}(t)\) is the estimated order-restricted ROC
+curve. Under suitable regularity conditions, the asymptotic
+distributions of \(\widehat{\mathrm{AUC}}_{\text{or}}\) and
+\(\widehat{\mathrm{AUC}}_{\text{emp}}\) are equivalent. Consequently,
+for \textbf{large sample sizes}, variance approximations developed for
+the empirical AUC---such as those by Hanley \& McNeil or DeLong---can
+also be used for the order-restricted AUC as a large-sample
+approximation.
+
+This is a nonparametric method produces a jagged, step-like ROC curve
+but little smoother than empirical ROC curve. This method is
+particularly useful when:
+
+\begin{itemize}
+\tightlist
+\item
+  There is prior knowledge that the classifier should satisfy the usual
+  stochastic dominance;
+\item
+  More stable AUC estimates are desired in small to moderate sample
+  sizes.
+\end{itemize}
+
+\textbf{Example}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Load the formatted dataset}
+\FunctionTok{data}\NormalTok{(DMDmodified)}
+
+\CommentTok{\# Compute order{-}restricted AUC summary and ROC plot}
+\NormalTok{auc }\OtherTok{\textless{}{-}} \FunctionTok{AUC}\NormalTok{(}
+  \AttributeTok{data      =}\NormalTok{ DMDmodified,}
+  \AttributeTok{method    =} \StringTok{"order"}\NormalTok{,}
+  \AttributeTok{ci        =} \ConstantTok{TRUE}\NormalTok{,}
+  \AttributeTok{ci\_method =} \StringTok{"bootstrap"}\NormalTok{,}
+  \AttributeTok{siglevel  =} \FloatTok{0.05}\NormalTok{,}
+  \AttributeTok{boot\_iter =} \DecValTok{1000}
+\NormalTok{)}
+
+\CommentTok{\# Display AUC summary}
+\NormalTok{auc}\SpecialCharTok{$}\NormalTok{summary}
+
+\CommentTok{\# Display order{-}restricted ROC plot}
+\NormalTok{auc}\SpecialCharTok{$}\NormalTok{plot}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{References}
+
+\begin{itemize}
+\tightlist
+\item
+  Jokiel-Rokita, A., \& Topolnicki, R. (2020). Estimation of the ROC
+  curve from the Lehmann family. \emph{Computational Statistics \& Data
+  Analysis}, \textbf{142}, 106820.
+  \url{https://doi.org/10.1016/j.csda.2019.106820}
+\end{itemize}
+
+\section*{}\label{norm_silver-norm_ucv-bi_silver-bi_ucv-kernel-densitybased-smooth-roc}
+\addcontentsline{toc}{section}{}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{\texorpdfstring{\texttt{norm\_silver}, \texttt{norm\_ucv},
+\texttt{bi\_silver}, \texttt{bi\_ucv} ~~~~~ Kernel Density--Based Smooth
+ROC}{norm\_silver, norm\_ucv, bi\_silver, bi\_ucv ~~~~~ Kernel Density--Based Smooth ROC}}\label{norm_silver-norm_ucv-bi_silver-bi_ucv-kernel-densitybased-smooth-roc-1}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+To apply a kernel density--based ROC method, set \texttt{method} to one
+of the following options in the \texttt{AUC()} function:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{"norm\_silver"} -- Gaussian kernel with Silverman bandwidth
+\item
+  \texttt{"norm\_ucv"} -- Gaussian kernel with unbiased cross-validation
+  (UCV) bandwidth
+\item
+  \texttt{"bi\_silver"} -- Biweight kernel with Silverman bandwidth
+\item
+  \texttt{"bi\_ucv"} -- Biweight kernel with UCV bandwidth
+\end{itemize}
+
+Each combination defines both the kernel function \(K(\cdot)\) and the
+bandwidth selection rule used to smooth the ROC curve. The following
+options are available for \texttt{ci\_method}:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{"delong"} -- DeLong's variance-based normal approximation\\
+\item
+  \texttt{"bootstrap"} -- nonparametric bootstrap percentile method\\
+\item
+  \texttt{"all"} -- computes all applicable interval types for the
+  selected method, i.e., \texttt{"all"}
+\end{itemize}
+
+\textbf{Usage}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{AUC}\NormalTok{(}
+  \AttributeTok{data      =}\NormalTok{ data,}
+  \AttributeTok{method    =} \StringTok{"norm\_silver"}\NormalTok{,}
+  \AttributeTok{ci        =} \ConstantTok{TRUE}\NormalTok{,}
+  \AttributeTok{ci\_method =} \StringTok{"bootstrap"}\NormalTok{,}
+  \AttributeTok{siglevel  =} \FloatTok{0.05}\NormalTok{,}
+  \AttributeTok{boot\_iter =} \DecValTok{1000}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Description}
+
+To obtain a smoother nonparametric and more interpretable estimate,
+\textbf{kernel density estimation (KDE)} can be used to estimate the
+underlying distribution functions of the marker in each group. The
+resulting ROC curve is continuous and differentiable, offering both
+interpretability and visual smoothness.
+
+\textbf{Kernel Density Estimation}
+
+Let ( X\_1, \ldots, X\_m ) denote marker values from controls and (
+Y\_1, \ldots, Y\_n ) from cases. The kernel density estimators are given
+by
+
+\[
+\hat{f}(x) = \frac{1}{m h_m} \sum_{i=1}^m K\left(\frac{x - X_i}{h_m}\right),
+\quad
+\hat{g}(x) = \frac{1}{n h_n} \sum_{i=1}^n K\left(\frac{x - Y_i}{h_n}\right),
+\] where \(h_m\) and \(h_n\) are the bandwidths controlling smoothness,
+and \(K(\cdot)\) is a kernel function that integrates to one.
+
+The corresponding cumulative distribution estimators are
+
+\[
+\hat{F}(t) = \int_{-\infty}^{t} \hat{f}(x), dx,
+\qquad
+\hat{G}(t) = \int_{-\infty}^{t} \hat{g}(x), dx.
+\]
+
+Then the \textbf{kernel-smoothed ROC curve} is defined as
+
+\[
+\label{kde_roc}
+\widehat{ROC}_{kde}(t) = 1 - \hat{G}\left(\hat{F}^{-1}(1 - t)\right), \quad 0 < t < 1,
+\] where \(\hat{F}^{-1}(t) = \inf{x : \hat{F}(x) \ge t}\).
+
+\textbf{Bandwidth and Kernel Selection}
+
+Choosing an appropriate bandwidth and kernel is crucial for balancing
+bias and variance:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Small bandwidths} yield curves that closely follow empirical
+  data---high variance but low bias.
+\item
+  \textbf{Large bandwidths} produce overly smooth curves---low variance
+  but potentially biased.
+\end{itemize}
+
+Two bandwidth selection methods are available:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Silverman's rule} of thumb, providing a quick, general-purpose
+  bandwidth.
+\item
+  \textbf{Unbiased cross-validation (UCV)}, which minimizes the
+  integrated squared error of the density estimate.
+\end{itemize}
+
+Available kernel functions include:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Gaussian kernel:}
+  \(K(t) = (2\pi)^{-1/2} e^{-t^2/2}, , t \in (-\infty, \infty)\)
+\item
+  \textbf{Biweight kernel:}
+  \(K(t) = \tfrac{15}{16}(1 - t^2)^2, , t \in [-1, 1]\)
+\end{itemize}
+
+There is no universally optimal kernel, but the Gaussian and biweight
+kernels are widely used and perform robustly across diverse data
+conditions.
+
+\textbf{AUC Estimation}
+
+The area under the kernel-smoothed ROC curve is given by
+
+\[
+\label{auc_kde}
+\widehat{\mathrm{AUC}}_{kde} = \int_0^1 \widehat{ROC}_{kde}(t), dt,
+\] which is evaluated numerically using \textbf{trapezoidal rule}.
+
+The variance of \(\widehat{\mathrm{AUC}}_{kde}\) can be estimated using
+\textbf{bootstrap resampling}, which accounts for uncertainty in both
+the kernel estimation and the sampling process. Zou et al.~(1997),
+stated that the smoothing introduced by KDE has negligible effect on the
+first-order variance of \(\widehat{\mathrm{AUC}}_{kde}\). To ensure
+confidence intervals remain within the \((0,1)\) range, a
+log-transformation is recommended: \[
+-\log(1 - \widehat{\mathrm{AUC}}_{kde}),
+\] constructing intervals on this transformed scale and then
+back-transforming for interpretation.
+
+As a nonparametric method, \textbf{kernel-smoothed ROC curve} provides
+several advantages:
+
+\begin{itemize}
+\tightlist
+\item
+  Reduces sampling irregularities inherent in the empirical ROC.
+\item
+  Maintains a nonparametric framework---no specific distributional
+  assumptions.
+\item
+  Produces a smoother curve.
+\end{itemize}
+
+While flexible, kernel-based ROC methods also have several limitations:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Boundary bias:} KDE performs poorly near FPR values close to 0
+  or 1.
+\item
+  \textbf{Bandwidth sensitivity:} Requires careful tuning of \(h_m\) and
+  \(h_n\).
+\item
+  \textbf{Computational cost:} Bootstrapping smooth ROC curves can be
+  intensive for large datasets.
+\end{enumerate}
+
+\textbf{Example}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Load formatted dataset}
+\FunctionTok{data}\NormalTok{(DMDmodified)}
+
+\CommentTok{\# Compute smooth ROC using Gaussian kernel and Silverman bandwidth}
+\NormalTok{auc }\OtherTok{\textless{}{-}} \FunctionTok{AUC}\NormalTok{(}
+  \AttributeTok{data      =}\NormalTok{ DMDmodified,}
+  \AttributeTok{method    =} \StringTok{"norm\_silver"}\NormalTok{,}
+  \AttributeTok{ci        =} \ConstantTok{TRUE}\NormalTok{,}
+  \AttributeTok{ci\_method =} \StringTok{"bootstrap"}\NormalTok{,}
+  \AttributeTok{siglevel  =} \FloatTok{0.05}\NormalTok{,}
+  \AttributeTok{boot\_iter =} \DecValTok{1000}
+\NormalTok{)}
+
+\CommentTok{\# Display AUC summary}
+\NormalTok{auc}\SpecialCharTok{$}\NormalTok{summary}
+
+\CommentTok{\# Display smooth ROC plot}
+\NormalTok{auc}\SpecialCharTok{$}\NormalTok{plot}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{References}
+
+\begin{itemize}
+\item
+  Zou, K. H., Hall, W. J \& Shapiro, D. E. (1997). Smooth nonparametric
+  receiver operating characteristic (ROC) curves for continuous data.
+  \emph{Statistics in Medicine}, \textbf{16}, 2143--2156.
+  \url{https://doi.org/10.1002/(sici)1097-0258(19971015)16:19\%3C2143::aid-sim655\%3E3.0.co;2-3}
+\item
+  Lloyd, C. J. (1998). Using smoothed receiver operating characteristic
+  curves to summarize and compare diagnostic systems. \emph{Journal of
+  the American Statistical Association}, \textbf{93}(444), 1356--1364.
+  \url{https://doi.org/10.1080/01621459.1998.10473797}
+\item
+  Silverman, B. W. (2018). \emph{Density Estimation for Statistics and
+  Data Analysis}. Chapman \& Hall/CRC.
+  \url{https://doi.org/10.1201/9781315140919}
+\end{itemize}
+
+\section*{}\label{binormal-binormal-roc-curve}
+\addcontentsline{toc}{section}{}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{\texorpdfstring{\texttt{binormal} ~~~~~ Binormal ROC
+Curve}{binormal ~~~~~ Binormal ROC Curve}}\label{binormal-binormal-roc-curve-1}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+To apply this method, set \texttt{method\ =\ "binormal"} in the
+\texttt{AUC()} function. The following options are available for
+\texttt{ci\_method}:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{"mle"} -- likelihood-based interval
+\item
+  \texttt{"bootstrap"} -- parametric bootstrap percentile interval
+\item
+  \texttt{"all"} -- computes both likelihood-based and bootstrap
+  intervals
+\end{itemize}
+
+\textbf{Usage}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{AUC}\NormalTok{(}
+  \AttributeTok{data      =}\NormalTok{ data,}
+  \AttributeTok{method    =} \StringTok{"binormal"}\NormalTok{,}
+  \AttributeTok{ci        =} \ConstantTok{TRUE}\NormalTok{,}
+  \AttributeTok{ci\_method =} \StringTok{"bootstrap"}\NormalTok{,}
+  \AttributeTok{siglevel  =} \FloatTok{0.05}\NormalTok{,}
+  \AttributeTok{boot\_iter =} \DecValTok{1000}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Description}
+
+The \textbf{bi-normal ROC model} is one of the most widely used
+\textbf{parametric approaches} to ROC analysis. It assumes that
+biomarker values for both the non-diseased \(F\) and diseased \(G\)
+populations follow normal distributions, but with potentially
+\textbf{different means and variances}. The model assumes: \[
+F(x) = \Phi\left( \frac{x - \mu_0}{\sigma_0} \right),
+\quad
+G(y) = \Phi\left( \frac{y - \mu_1}{\sigma_1} \right),
+\] where \(\Phi(\cdot)\) is the standard normal CDF, and
+\(\mu_0, \sigma_0^2, \mu_1, \sigma_1^2\) are the means and variances for
+the two groups.
+
+Defining \[
+a = \frac{\mu_1 - \mu_0}{\sigma_1},
+\qquad
+b = \frac{\sigma_0}{\sigma_1},
+\] the \textbf{bi-normal ROC curve} can be expressed as
+
+\[
+ROC_{\text{Bin}}(t) = \Phi\left( a + b,\Phi^{-1}(t) \right),
+\] where \(\Phi^{-1}(\cdot)\) is the quantile function of the standard
+normal distribution. The corresponding AUC is given by \[
+AUC_{\text{Bin}} = \Phi\left( \frac{a}{\sqrt{1 + b^2}} \right).
+\]
+
+The parameters \(\mu_0, \sigma_0, \mu_1, \sigma_1\) are estimated using
+\textbf{Maximum likelihood estimation (MLE)}, assuming normality. MLE
+provides asymptotically efficient estimates and allows for
+likelihood-based confidence intervals on the AUC.
+
+Because the AUC has a closed-form expression, confidence intervals can
+be obtained using either:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Analytical variance formulas} (\texttt{ci\_method\ =\ "mle"})
+  derived from the delta method (via MLE covariance estimates), or
+\item
+  \textbf{Bootstrap resampling} (\texttt{ci\_method\ =\ "bootstrap"})
+  for more robust inference under small samples or mild deviations from
+  normality.
+\end{itemize}
+
+\textbf{Example}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Load formatted dataset}
+\FunctionTok{data}\NormalTok{(DMDmodified)}
+
+\CommentTok{\# Compute bi{-}normal AUC summary and ROC plot}
+\NormalTok{auc }\OtherTok{\textless{}{-}} \FunctionTok{AUC}\NormalTok{(}
+  \AttributeTok{data      =}\NormalTok{ DMDmodified,}
+  \AttributeTok{method    =} \StringTok{"binormal"}\NormalTok{,}
+  \AttributeTok{ci        =} \ConstantTok{TRUE}\NormalTok{,}
+  \AttributeTok{ci\_method =} \StringTok{"mle"}\NormalTok{,}
+  \AttributeTok{siglevel  =} \FloatTok{0.05}\NormalTok{,}
+  \AttributeTok{boot\_iter =} \DecValTok{1000}
+\NormalTok{)}
+
+\CommentTok{\# Display AUC summary}
+\NormalTok{auc}\SpecialCharTok{$}\NormalTok{summary}
+
+\CommentTok{\# Display bi{-}normal ROC plot}
+\NormalTok{auc}\SpecialCharTok{$}\NormalTok{plot}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{References}
+
+\begin{itemize}
+\item
+  Dorfman, D. D., \& Alf, E. (1969). Maximum-likelihood estimation of
+  parameters of signal-detection theory and determination of confidence
+  intervals---rating method data. \emph{Journal of Mathematical
+  Psychology}, \textbf{6}, 487--496.
+  \url{https://doi.org/10.1016/0022-2496(69)90019-4}
+\item
+  Hsieh, F., \& Turnbull, B. W. (1996). Nonparametric and semiparametric
+  estimation of the ROC curve. \emph{Annals of Statistics},
+  \textbf{24}(1), 25--40. \url{https://doi.org/10.1214/aos/1033066197}
+\item
+  Metz, C. E., Herman, B. A., \& Shen, J. H. (1998). Maximum likelihood
+  estimation of receiver operating characteristic (ROC) curves from
+  continuously-distributed data. \emph{Statistics in Medicine},
+  \textbf{17}, 1033--1053.
+  \url{https://doi.org/10.1002/(sici)1097-0258(19980515)17:9\%3C1033::aid-sim784\%3E3.0.co;2-z}
+\item
+  Faraggi, D., \& Reiser, B. (2002). Estimation of the area under the
+  ROC curve. \emph{Statistics in Medicine}, \textbf{21}, 3093--3106.
+  \url{https://doi.org/10.1002/sim.1228}
+\item
+  Yeo, I. K., \& Johnson, R. A. (2000). A new family of power
+  transformations to improve normality or symmetry. \emph{Biometrika},
+  \textbf{87}(4), 954--959.
+  \url{https://doi.org/10.1093/biomet/87.4.954}
+\end{itemize}
+
+\section*{}\label{biweibull-constant-shape-bi-weibull-roc-curve}
+\addcontentsline{toc}{section}{}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{\texorpdfstring{\texttt{biweibull} ~~~~~ Constant-shape
+bi-Weibull ROC
+Curve}{biweibull ~~~~~ Constant-shape bi-Weibull ROC Curve}}\label{biweibull-constant-shape-bi-weibull-roc-curve-1}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+To apply this method, set \texttt{method\ =\ "biweibull"} in the
+\texttt{AUC()} function. The following options are available for
+\texttt{ci\_method}:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{"mle"} -- likelihood-based interval
+\item
+  \texttt{"bootstrap"} -- parametric bootstrap percentile interval
+\item
+  \texttt{"all"} -- computes both likelihood-based and bootstrap
+  intervals
+\end{itemize}
+
+\textbf{Usage}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{AUC}\NormalTok{(}
+  \AttributeTok{data      =}\NormalTok{ data,}
+  \AttributeTok{method    =} \StringTok{"biweibull"}\NormalTok{,}
+  \AttributeTok{ci        =} \ConstantTok{TRUE}\NormalTok{,}
+  \AttributeTok{ci\_method =} \StringTok{"mle"}\NormalTok{,}
+  \AttributeTok{siglevel  =} \FloatTok{0.05}\NormalTok{,}
+  \AttributeTok{boot\_iter =} \DecValTok{1000}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Description}
+
+The \textbf{constant-shape bi-Weibull model} is a flexible
+\textbf{parametric model} for ROC analysis. Let \(X\) and \(Y\) denote
+biomarker values for non-diseased and diseased subjects, respectively.
+Assume that both follow Weibull distributions with a \textbf{common
+shape parameter} \(\alpha\), but possibly different \textbf{scale
+parameters} \(\theta_0\) and \(\theta_1\). Then, the \textbf{bi-Weibull
+ROC curve}:
+
+\[
+ROC_{\text{Biw}}(t) = t^{\frac{\theta_0}{\theta_1}}, \quad t \in (0,1).
+\]
+
+The corresponding AUC has a simple \textbf{closed-form expression} which
+is given by
+
+\[
+AUC_{\text{Biw}} = \frac{\theta_1}{\theta_0 + \theta_1}.
+\]
+
+The model parameters \(\alpha, \theta_0, \theta_1\) are typically
+estimated via \textbf{maximum likelihood estimation (MLE)}, which
+provides consistent and efficient estimators under the Weibull
+assumption. Then, confidence intervals are calculated using
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Analytical variance formulas} (\texttt{ci\_method\ =\ "mle"})
+  via asymptotic normality of MLEs, or
+\item
+  \textbf{Bootstrap resampling} (\texttt{ci\_method\ =\ "bootstrap"})
+  for more robust inference under small samples.
+\end{itemize}
+
+The \textbf{bi-Weibull ROC curve} assumes biomarker values for the
+non-diseased and diseased populations each follow Weibull distributions.
+Owing to its adaptable shape parameter, the Weibull family can
+approximate several common distributions---including the
+\textbf{exponential}, \textbf{Rayleigh}, and even
+\textbf{log-normal-like} forms---making it particularly effective for
+modeling \textbf{skewed or heavy-tailed biomedical data}, where
+symmetric distributions such as the normal may perform poorly. Under the
+Weibull distributional assumption, this parametric model also
+outperforms for small sample sizes.
+
+\textbf{Example}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Load formatted dataset}
+\FunctionTok{data}\NormalTok{(DMDmodified)}
+
+\CommentTok{\# Compute bi{-}Weibull AUC summary and ROC plot}
+\NormalTok{auc }\OtherTok{\textless{}{-}} \FunctionTok{AUC}\NormalTok{(}
+  \AttributeTok{data      =}\NormalTok{ DMDmodified,}
+  \AttributeTok{method    =} \StringTok{"biweibull"}\NormalTok{,}
+  \AttributeTok{ci        =} \ConstantTok{TRUE}\NormalTok{,}
+  \AttributeTok{ci\_method =} \StringTok{"mle"}\NormalTok{,}
+  \AttributeTok{siglevel  =} \FloatTok{0.05}\NormalTok{,}
+  \AttributeTok{boot\_iter =} \DecValTok{1000}
+\NormalTok{)}
+
+\CommentTok{\# Display AUC summary}
+\NormalTok{auc}\SpecialCharTok{$}\NormalTok{summary}
+
+\CommentTok{\# Display bi{-}Weibull ROC plot}
+\NormalTok{auc}\SpecialCharTok{$}\NormalTok{plot}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{References}
+
+\begin{itemize}
+\item
+  Pundir, S., \& Amala, R. (2014). Evaluation of area under the constant
+  shape bi-Weibull ROC curve. \emph{Journal of Modern Applied
+  Statistical Methods}, \textbf{13}(1), 20.
+  \url{https://doi.org/10.22237/jmasm/1398917940}
+\item
+  Kundu, D., \& Gupta, R. D. (2006). Estimation of \(P[Y < X]\) for
+  Weibull distributions. \emph{IEEE Transactions on Reliability},
+  \textbf{55}(2), 270--280. \url{https://doi.org/10.1109/TR.2006.874918}
+\item
+  Khan, R. A., \& Ghebremichael, M. (2025). Comparing estimation methods
+  for the area under the bi‐Weibull ROC curve. \emph{Pharmaceutical
+  Statistics}, \textbf{24}(5), e70038.
+  \url{https://doi.org/10.1002/pst.70038}
+\end{itemize}
+
+\section*{}\label{bigamma-bi-gamma-roc-curve}
+\addcontentsline{toc}{section}{}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{\texorpdfstring{\texttt{bigamma} ~~~~~ Bi-Gamma ROC
+Curve}{bigamma ~~~~~ Bi-Gamma ROC Curve}}\label{bigamma-bi-gamma-roc-curve-1}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+To apply this method, set \texttt{method\ =\ "bigamma"} in the
+\texttt{AUC()} function. The option \texttt{ci\_method\ =\ "bootstrap"}
+refers to the computation of the parametric bootstrap percentile
+interval, which is the only available option for Bayesian Bootstrap
+inference.
+
+\textbf{Usage}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{AUC}\NormalTok{(}
+  \AttributeTok{data      =}\NormalTok{ data,}
+  \AttributeTok{method    =} \StringTok{"bigamma"}\NormalTok{,}
+  \AttributeTok{ci        =} \ConstantTok{TRUE}\NormalTok{,}
+  \AttributeTok{ci\_method =} \StringTok{"bootstrap"}\NormalTok{,}
+  \AttributeTok{siglevel  =} \FloatTok{0.05}\NormalTok{,}
+  \AttributeTok{boot\_iter =} \DecValTok{1000}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Description}
+
+In the \textbf{bi-Gamma ROC model}, both populations are assumed to
+follow independent Gamma distributions but with potentially different
+\textbf{shape} and \textbf{scale} parameters, allowing for flexible
+modeling of skewness and dispersion. Let
+
+\begin{itemize}
+\tightlist
+\item
+  \(X \sim \mathrm{Gamma}(k_1, \theta_1)\): biomarker values in the
+  \textbf{non-diseased} group, and
+\item
+  \(Y \sim \mathrm{Gamma}(k_2, \theta_2)\): biomarker values in the
+  \textbf{diseased} group,
+\end{itemize}
+
+where \(k_1, k_2\) are shape parameters and \(\theta_1, \theta_2\) are
+scale parameters. The probability density functions (PDFs) are:
+
+\[
+f(x; k_1, \theta_1) =
+\frac{1}{\Gamma(k_1)\theta_1^{k_1}}x^{k_1-1} e^{-x / \theta_1},
+\quad x > 0,
+\] \[
+g(y; k_2, \theta_2) =
+\frac{1}{\Gamma(k_2)\theta_2^{k_2}}y^{k_2-1} e^{-y / \theta_2},
+\quad y > 0.
+\]
+
+The \textbf{bi-Gamma ROC curve} is given by
+
+\[
+ROC_{\text{Big}}(t) =
+1 - \frac{\gamma\left(k_2, \frac{k_1}{\theta_2}\gamma^{-1}(k_1, 1 - t)\right)}{\Gamma(k_2)},
+\] where \(\gamma^{-1}(a, \cdot)\) is the inverse lower incomplete Gamma
+function.
+
+The area under the bi-Gamma ROC curve \((AUC_{\text{Big}})\) can be
+expressed as
+
+\[
+   \label{AUC_gam_F}
+   AUC_{\text{Big}} =
+   F_F\left(\frac{k_2 \theta_2}{k_1 \theta_1}; , 2k_1, 2k_2\right),
+   \] where \(F_F(\cdot; 2k_1, 2k_2)\) denotes the CDF of an
+\textbf{F-distributed} random variable with \(2k_1\) and \(2k_2\)
+degrees of freedom.
+
+The model parameters \((k_1, \theta_1, k_2, \theta_2)\) are estimated by
+\textbf{maximum likelihood estimation (MLE)} based on independent
+samples from the non-diseased and diseased groups. The
+\textbf{parametric percentile bootstrap}
+(\texttt{ci\_method\ =\ "bootstrap"}) is recommended for constructing
+percentile-based confidence intervals, especially when sample sizes are
+small-moderate or data deviate from ideal Gamma assumptions.
+
+The \textbf{bi-Gamma ROC model} is a \textbf{parametric ROC framework}
+and is suitable for data that are \textbf{positively skewed} or have
+\textbf{heavy right tails}, characteristics commonly observed in
+biomedical and reliability studies.
+
+\textbf{Example}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Load formatted dataset}
+\FunctionTok{data}\NormalTok{(DMDmodified)}
+
+\CommentTok{\# Compute bi{-}Gamma AUC summary and ROC plot}
+\NormalTok{auc }\OtherTok{\textless{}{-}} \FunctionTok{AUC}\NormalTok{(}
+  \AttributeTok{data      =}\NormalTok{ DMDmodified,}
+  \AttributeTok{method    =} \StringTok{"gamma"}\NormalTok{,}
+  \AttributeTok{ci        =} \ConstantTok{TRUE}\NormalTok{,}
+  \AttributeTok{ci\_method =} \StringTok{"bootstrap"}\NormalTok{,}
+  \AttributeTok{siglevel  =} \FloatTok{0.05}\NormalTok{,}
+  \AttributeTok{boot\_iter =} \DecValTok{1000}
+\NormalTok{)}
+
+\CommentTok{\# Display AUC summary}
+\NormalTok{auc}\SpecialCharTok{$}\NormalTok{summary}
+
+\CommentTok{\# Display bi{-}Gamma ROC plot}
+\NormalTok{auc}\SpecialCharTok{$}\NormalTok{plot}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{References}
+
+\begin{itemize}
+\item
+  Dorfman, D. D., Berbaum, K. S., \& Metz, C. E. (1997). Proper receiver
+  operating characteristic analysis: The bigamma model. \emph{Academic
+  Radiology}, \textbf{4}, 138--149.
+  \url{https://doi.org/10.1016/s1076-6332(97)80013-x}
+\item
+  Hussain, E. (2012). The Bi-Gamma ROC Curve in a Straightforward
+  Manner. \emph{Journal of Basic and Applied Sciences}, \textbf{8}(2).
+  \url{http://dx.doi.org/10.6000/1927-5129.2012.08.02.09}
+\item
+  Guo, B. (2015). \emph{On the effect of improperness of binormal ROC
+  curves for estimating full area under the curve}. PhD Thesis,
+  University of Pittsburgh.
+  \url{http://d-scholarship.pitt.edu/id/eprint/23590}
+\end{itemize}
+
+\section*{}\label{lehmann}
+\addcontentsline{toc}{section}{}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{\texorpdfstring{\texttt{lehmann} ~~~~~ Semiparametric ROC Curve
+under the Lehmann
+Model}{lehmann ~~~~~ Semiparametric ROC Curve under the Lehmann Model}}\label{lehmann-semiparametric-roc-curve-under-the-lehmann-model}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+The option \texttt{ci\_method\ =\ "ple"}: refers to the computation of
+the confidence interval based on partial likelihood-based method (via
+proportional hazards model), which is the only available option for
+Lehmann model.
+
+\textbf{Usage}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{AUC}\NormalTok{(}
+  \AttributeTok{data      =}\NormalTok{ data,}
+  \AttributeTok{method    =} \StringTok{"lehmann"}\NormalTok{,}
+  \AttributeTok{ci        =} \ConstantTok{TRUE}\NormalTok{,}
+  \AttributeTok{ci\_method =} \StringTok{"ple"}\NormalTok{,}
+  \AttributeTok{siglevel  =} \FloatTok{0.05}\NormalTok{,}
+  \AttributeTok{boot\_iter =} \DecValTok{1000}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Description}
+
+The \textbf{Lehmann model} provides a semiparametric framework for ROC
+curve estimation that assumes a simple power relationship between the
+survivor functions of the diseased and non-diseased populations:
+
+\[
+\overline{G}(t) = [\overline{F}(t)]^{\delta}, \qquad 0 < \delta \le 1,
+\] where \(\overline{F}(t)\) and \(\overline{G}(t)\) are the survivor
+functions of the biomarker for the non-diseased and diseased groups,
+respectively, and \(\delta\) is a single \textbf{diagnostic accuracy
+parameter}. Smaller values of \(\delta\) correspond to stronger
+discriminatory ability of the biomarker.
+
+Under this assumption, the ROC curve and its corresponding area have
+simple analytical forms:
+
+\[
+ROC_{\text{le}}(t) = t^{\delta}, \qquad t \in [0, 1],
+\] and \[
+AUC_{\text{le}} = \int_0^1 t^{\delta} dt = \frac{1}{1 + \delta}.
+\]
+
+This produces a \textbf{smooth, monotonic ROC curve} that is both
+interpretable and computationally efficient. The single parameter
+\(\delta\) controls the shape of the ROC and directly determines the
+AUC.
+
+The Lehmann assumption is equivalent to the \textbf{proportional hazards
+(PH)} formulation in survival analysis, where the ratio of hazard
+functions for the diseased and non-diseased groups is constant:
+
+\[
+\frac{h_Y(t)}{h_X(t)} = e^{\beta}.
+\]
+
+Here, the Lehmann parameter and PH coefficient are linked by
+\(\delta = e^{\beta}\). Thus, estimation of \(\hat{\beta}\) proceeds by
+fitting a Cox proportional hazards model using \texttt{survival} package
+and consequently, \[
+\hat{\delta} = e^{\hat{\beta}}, \quad \widehat{AUC}_{\text{le}} = \frac{1}{1 + \hat{\delta}}.
+\]
+
+The confidence interval for \(AUC_{\text{le}}\) can then be derived
+using the delta method, based on the estimated variance of
+\(\hat{\beta}\).
+
+This method naturally accommodates covariates through the Cox
+proportional hazards framework, allowing for adjusted ROC analysis that
+accounts for additional variables. The parameter \(\delta = e^{\beta}\)
+offers direct clinical interpretability as a hazard ratio, making the
+results meaningful in applied biomedical contexts. It is computationally
+simple, relying on standard Cox regression routines without requiring
+complex optimization procedures or Bayesian sampling. The approach is
+also robust, maintaining statistical efficiency without imposing
+distributional assumptions on the biomarker data.
+
+The \textbf{Lehmann ROC model} bridges parametric and nonparametric
+approaches by imposing a simple, interpretable relationship between
+sensitivity and specificity while leaving the biomarker distributions
+unspecified. This balance of \textbf{robustness, flexibility, and
+efficiency} makes it particularly suitable for \textbf{heterogeneous
+biomedical datasets}, especially where biomarkers are influenced by
+covariates or measured repeatedly over time.
+
+\textbf{Example}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Load formatted dataset}
+\FunctionTok{data}\NormalTok{(DMDmodified)}
+
+\CommentTok{\# Compute semiparametric ROC under the Lehmann assumption}
+\NormalTok{auc }\OtherTok{\textless{}{-}} \FunctionTok{AUC}\NormalTok{(}
+  \AttributeTok{data      =}\NormalTok{ DMDmodified,}
+  \AttributeTok{method    =} \StringTok{"lehmann"}\NormalTok{,}
+  \AttributeTok{ci        =} \ConstantTok{TRUE}\NormalTok{,}
+  \AttributeTok{ci\_method =} \StringTok{"ple"}\NormalTok{,}
+  \AttributeTok{siglevel  =} \FloatTok{0.05}\NormalTok{,}
+  \AttributeTok{boot\_iter =} \DecValTok{1000}
+\NormalTok{)}
+
+\CommentTok{\# Display AUC summary}
+\NormalTok{auc}\SpecialCharTok{$}\NormalTok{summary}
+
+\CommentTok{\# Display Lehmann ROC plot}
+\NormalTok{auc}\SpecialCharTok{$}\NormalTok{plot}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{References}
+
+\begin{itemize}
+\item
+  Lehmann, E. L. (1953). The power of rank tests. \emph{Annals of
+  Mathematical Statistics}, \textbf{24}, 23--43.
+  \url{https://doi.org/10.1214/aoms/1177729080}
+\item
+  Cox, D. R. (1972). Regression models and life-tables. \emph{Journal of
+  the Royal Statistical Society: Series B}, \textbf{34}, 187--220.
+  \url{https://doi.org/10.1111/j.2517-6161.1972.tb00899.x}
+\item
+  Cox, D. R. (1975). Partial likelihood. \emph{Biometrika}, \textbf{62},
+  269--276. \url{https://doi.org/10.1093/biomet/62.2.269}
+\item
+  Gönen, M., \& Heller, G. (2010). Lehmann family of ROC curves.
+  \emph{Medical Decision Making}, \textbf{30}(4), 509--517.
+  \url{https://doi.org/10.1177/0272989X09360067}
+\item
+  Ghebremichael, M., \& Habtemicael, S. (2018). Effect of tuberculosis
+  on immune restoration among HIV-infected patients receiving
+  antiretroviral therapy. \emph{Journal of Applied Statistics},
+  \textbf{45}(13), 2357--2364.
+  \url{https://doi.org/10.1080/02664763.2017.1420758}
+\item
+  Ghebremichael, M., \& Michael, H. (2024). Comparison of the binormal
+  and Lehmann receiver operating characteristic curves.
+  \emph{Communications in Statistics---Simulation and Computation},
+  \textbf{53}(2), 772--785.
+  \url{https://doi.org/10.1080/03610918.2022.2032159}
+\item
+  Ghebremichael, M., et al.~(2019). Comparing the diagnostic accuracy of
+  CD4+ T-lymphocyte count and percent as surrogate markers of pediatric
+  HIV disease. \emph{Journal of Mathematics and Statistics},
+  \textbf{15}(1), 55--64. \url{https://doi.org/10.3844/jmssp.2019.55.64}
+\item
+  Jokiel-Rokita, A., \& Topolnicki, R. (2020). Estimation of the ROC
+  curve from the Lehmann family. \emph{Computational Statistics \& Data
+  Analysis}, \textbf{142}, 106820.
+  \url{https://doi.org/10.1016/j.csda.2019.106820}
+\end{itemize}
+
+\section*{}\label{bayesbiweibull-bayesian-bi-weibull-roc-curve}
+\addcontentsline{toc}{section}{}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{\texorpdfstring{\texttt{bayesbiweibull} ~~~~~ Bayesian
+Bi-Weibull ROC
+Curve}{bayesbiweibull ~~~~~ Bayesian Bi-Weibull ROC Curve}}\label{bayesbiweibull-bayesian-bi-weibull-roc-curve-1}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+To apply this method, set \texttt{method\ =\ "bayesbiweibull"} in the
+\texttt{AUC()} function. The option \texttt{ci\_method\ =\ "mcmc"}
+refers to the computation of the Bayesian Bootstrap credible interval,
+which is the only available option for Bayesian Bootstrap inference. The
+\texttt{boot\_iter} option is inactive for this method, as the number of
+MCMC iterations is fixed at 11,000 (comprising 1000 burn-in and 10000
+retained samples).
+
+\textbf{Usage}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{AUC}\NormalTok{(}
+  \AttributeTok{data      =}\NormalTok{ data,}
+  \AttributeTok{method    =} \StringTok{"bayesbiweibull"}\NormalTok{,}
+  \AttributeTok{ci        =} \ConstantTok{TRUE}\NormalTok{,}
+  \AttributeTok{ci\_method =} \StringTok{"mcmc"}\NormalTok{,}
+  \AttributeTok{siglevel  =} \FloatTok{0.05}\NormalTok{,}
+  \AttributeTok{boot\_iter =} \DecValTok{1000}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Description}
+
+The \textbf{Bayesian Bi-Weibull ROC curve} is a \textbf{parametric
+Bayesian extension} of the constant-shape Bi-Weibull model. In the
+Bayesian paradigm, the unknown model parameters are treated as
+\textbf{random variables} with prior distributions that reflect prior
+knowledge or beliefs about their possible values. These priors are
+updated with the observed data through \textbf{Bayes' theorem}, yielding
+\textbf{posterior distributions} for both the ROC curve and its area
+under the curve (AUC). Posterior summaries (such as the posterior mean
+or credible intervals) serve as Bayesian estimates of ROC quantities.
+
+As described in the frequentist Bi-Weibull section, we assume the
+biomarker values for the \textbf{non-diseased} and \textbf{diseased}
+populations follow Weibull distributions with a shared \textbf{shape
+parameter} \(\alpha\), but distinct \textbf{scale parameters}
+\(\theta_0\) and \(\theta_1\). The parameters \(\theta_0\),
+\(\theta_1\), and \(\alpha\) are treated as random variables with the
+following prior distributions:
+
+\[
+\theta_j \sim \mathrm{IG}(a_j, b_j), \quad j = 0, 1,
+\] \[
+\alpha \sim \mathrm{Gamma}(k, \beta),
+\] where \(a_j, b_j, k, \beta > 0\). Here, \(\mathrm{IG}(a, b)\) denotes
+the \textbf{inverse-gamma} distribution with density \[
+\pi_{1j}(\theta_j) = \frac{b_j^{a_j}}{\Gamma(a_j)} , \theta_j^{-(a_j + 1)} e^{-b_j / \theta_j},
+\] and all priors are assumed \textbf{independent}.
+
+Given data \(x_1, \dots, x_m\) (controls) and \(y_1, \dots, y_n\)
+(cases), the likelihood function is:
+
+\[
+L(\alpha, \theta_0, \theta_1 \mid \text{data})
+\propto \alpha^{m+n} , \theta_0^{-m} , \theta_1^{-n}
+\left( \prod_{i=1}^{m} x_i^{\alpha - 1} \right)
+\left( \prod_{j=1}^{n} y_j^{\alpha - 1} \right)
+\exp\left(-\frac{\sum_{i=1}^{m} x_i^{\alpha}}{\theta_0}\right)
+\exp\left(-\frac{\sum_{j=1}^{n} y_j^{\alpha}}{\theta_1}\right).
+\]
+
+The \textbf{posterior distribution} is proportional to the product of
+the likelihood and priors:
+
+\[
+p(\alpha, \theta_0, \theta_1 \mid \text{data})
+\propto L(\alpha, \theta_0, \theta_1 \mid \text{data}) ,
+\pi_{10}(\theta_0)\pi_{11}(\theta_1)\pi(\alpha).
+\]
+
+Because the posterior distribution cannot be evaluated analytically,
+parameter estimation is performed using \textbf{Markov Chain Monte Carlo
+(MCMC)}-typically through \textbf{Gibbs sampling} with a
+\textbf{Metropolis--Hastings} step for \(\alpha\). At each iteration
+(s), new samples \(\theta_0^{(s)}\), \(\theta_1^{(s)}\), and
+\(\alpha^{(s)}\) are drawn from their respective conditional posterior
+distributions.
+
+From these samples, the AUC for iteration (s) is computed as:
+
+\[
+AUC^{(s)} = \frac{\theta_1^{(s)}}{\theta_0^{(s)} + \theta_1^{(s)}}.
+\]
+
+The \textbf{posterior mean AUC} and its \textbf{95\% highest posterior
+density (HPD)} credible interval are then estimated as:
+
+\[
+\widehat{AUC}_{\text{Biw}}^{\text{Bayes}} =
+\frac{1}{S} \sum_{s=1}^{S} AUC^{(s)}, \quad
+CI_{95\%} = \mathrm{HPD}_{0.95}\{AUC^{(1)}, \dots, AUC^{(S)}\}.
+\]
+
+For this implementation, \textbf{11,000 MCMC iterations} were performed,
+discarding the first \textbf{1,000 iterations as burn-in} and retaining
+the remaining \textbf{10,000 samples} for posterior inference. The AU
+and its 95\% HPD credible intervals were computed using
+\textbf{non-informative priors}, with \(a_1 = a_2 = b_1 = b_2 = 0\) and
+\(\alpha \sim \text{Gamma}(0.1, 1)\). Note that these priors for
+\(\theta_0\), \(\theta_1\), and \(\alpha\) are \textbf{non-proper},
+meaning they do not integrate to one but still yield proper posteriors
+when combined with the likelihood.
+
+The \textbf{Bayesian Bi-Weibull ROC approach} offers a flexible and
+robust framework for ROC analysis by combining prior knowledge with
+observed data. It generates full posterior distributions for the ROC
+curve and AUC through MCMC simulation, providing direct quantification
+of uncertainty without relying on asymptotic approximations. Averaging
+over posterior draws yields smooth and stable ROC estimates, even in
+small samples. The 95\% highest posterior density (HPD) credible
+intervals, computed using the \textbf{\texttt{HDInterval}} package in R.
+
+\textbf{Example}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Load formatted dataset}
+\FunctionTok{data}\NormalTok{(DMDmodified)}
+
+\CommentTok{\# Bayesian estimation of the Bi{-}Weibull AUC and ROC}
+\NormalTok{auc }\OtherTok{\textless{}{-}} \FunctionTok{AUC}\NormalTok{(}
+  \AttributeTok{data      =}\NormalTok{ DMDmodified,}
+  \AttributeTok{method    =} \StringTok{"bayesbiweibull"}\NormalTok{,}
+  \AttributeTok{ci        =} \ConstantTok{TRUE}\NormalTok{,}
+  \AttributeTok{ci\_method =} \StringTok{"mcmc"}\NormalTok{,}
+  \AttributeTok{siglevel  =} \FloatTok{0.05}\NormalTok{,}
+  \AttributeTok{boot\_iter =} \DecValTok{1000}
+\NormalTok{)}
+
+\CommentTok{\# Display Bayesian AUC summary}
+\NormalTok{auc}\SpecialCharTok{$}\NormalTok{summary}
+
+\CommentTok{\# Display posterior ROC plot}
+\NormalTok{auc}\SpecialCharTok{$}\NormalTok{plot}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{References}
+
+\begin{itemize}
+\item
+  Kundu, D., \& Gupta, R. D. (2006). Estimation of \(P[Y < X]\) for
+  Weibull distributions. \emph{IEEE Transactions on Reliability},
+  \textbf{55}(2), 270--280. \url{https://doi.org/10.1109/TR.2006.874918}
+\item
+  Gelman, A., Carlin, J. B., Stern, H. S., Dunson, D. B., Vehtari, A.,
+  \& Rubin, D. B. (2020). \emph{Bayesian Data Analysis} (4th ed.). CRC
+  Press. \url{https://doi.org/10.1201/9780429258480}
+\item
+  Meredith, M., \& Kruschke, J. K. (2022). \emph{HDInterval: Highest
+  (Posterior) Density Intervals}. R package version 0.2.4. Available at:
+  \url{https://CRAN.R-project.org/package=HDInterval}
+\end{itemize}
+
+\section*{}\label{dpm-roc-curve}
+\addcontentsline{toc}{section}{}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{\texorpdfstring{\texttt{dpm} ~~~~~ Bayesian Semiparametric ROC
+(Dirichlet Process Mixture of
+Normals)}{dpm ~~~~~ Bayesian Semiparametric ROC (Dirichlet Process Mixture of Normals)}}\label{dpm-bayesian-semiparametric-roc-dirichlet-process-mixture-of-normals}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+To apply this method, set \texttt{method\ =\ "dpm"} in the
+\texttt{AUC()} function. The option \texttt{ci\_method\ =\ "dpm"} refers
+to the computation of the Bayesian Bootstrap credible interval, which is
+the only available option for Bayesian Bootstrap inference. The
+\texttt{boot\_iter=} option is inactive for this method, as the number
+of MCMC iterations is fixed at 500 (comprising 100 burn-in and 400
+retained samples).
+
+\textbf{Usage}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{AUC}\NormalTok{(}
+  \AttributeTok{data      =}\NormalTok{ data,}
+  \AttributeTok{method    =} \StringTok{"dpm"}\NormalTok{,}
+  \AttributeTok{ci        =} \ConstantTok{TRUE}\NormalTok{,}
+  \AttributeTok{ci\_method =} \StringTok{"dpm"}\NormalTok{,}
+  \AttributeTok{siglevel  =} \FloatTok{0.05}\NormalTok{,}
+  \AttributeTok{boot\_iter =} \DecValTok{1000}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Description}
+
+The \textbf{Bayesian semiparametric ROC} approach combines the
+interpretability of parametric models with the flexibility of
+nonparametric inference by assigning \textbf{infinite-dimensional
+priors}, such as \textbf{Dirichlet processes (DPs)}, to the biomarker
+distributions. This allows the model to capture complex data features
+--- including \textbf{multimodality}, \textbf{skewness}, and
+\textbf{heterogeneity} --- that cannot be adequately represented by
+simple single-component parametric models.
+
+A key implementation of this framework is the \textbf{Dirichlet Process
+Mixture (DPM)} of normal distributions proposed by Erkanli et
+al.~(2006). In this model, the biomarker distributions for the
+non-diseased and diseased populations are represented as mixtures of
+normal components, with random mixing distributions drawn from
+independent DPs.
+
+Let \({X}_{i=1}^m \sim F\) and \({Y}_{i=1}^n \sim G\) denote biomarker
+measurements from the non-diseased and diseased groups, respectively.
+Then,
+
+\[
+F(x) = \sum_{l=1}^{L} p_l \Phi(x \mid \mu_l, \sigma_l^2), \qquad
+G(y) = \sum_{l=1}^{L'} p_l' \Phi(y \mid \mu_l', \sigma_l'^2),
+\] where \(\Phi(\cdot \mid \mu, \sigma^2)\) is the normal cumulative
+distribution function, and \(L, L'\) are truncation levels that
+approximate the infinite Dirichlet process mixture.
+
+The mixture weights \({p_l}\) follow a \textbf{stick-breaking process}:
+
+\[
+p_l =
+\begin{cases}
+R_1, & l = 1, \\
+R_l \prod_{r=1}^{l-1}(1 - R_r), & l = 2, \dots, L - 1, \\
+\prod_{r=1}^{L-1}(1 - R_r), & l = L,
+\end{cases}
+\] with a similar construction for \({p_l'}\) in the diseased group. The
+priors are specified as follows:
+
+\[
+R_r \sim \mathrm{Beta}(1, \alpha), \quad \alpha \sim \mathrm{Gamma}(a, b),
+\] \[
+\mu_l \sim N(m_0, S_0), \quad \sigma_l^{-2} \sim \mathrm{Gamma}(c, d),
+\] where \(\alpha\) controls the number of mixture components and the
+model complexity. This finite truncation approach, following Ishwaran
+and James (2002), yields a \textbf{computationally tractable}
+approximation to the Dirichlet process.
+
+Given \(F\) and \(G\), the ROC curve is defined as
+
+\[
+ROC_{\text{DPM}}(p) = 1 - G(F^{-1}(1 - p)), \qquad 0 < p < 1,
+\] and the corresponding AUC is
+
+\[
+AUC_{\text{DPM}} = \int_0^1 [1 - G(F^{-1}(1 - p))] , dp.
+\]
+
+Both quantities are evaluated numerically at each iteration of the MCMC
+algorithm using the current mixture parameter draws.
+
+Posterior inference for the ROC curve and AUC is obtained using
+\textbf{Gibbs sampling} with \textbf{Metropolis--Hastings} updates when
+needed. At each iteration, the algorithm updates mixture component
+parameters and stick-breaking weights for both groups, computes the
+corresponding ROC curve and AUC, and stores these posterior samples. The
+posterior mean ROC curve and 95\% credible intervals are then obtained
+by averaging across MCMC iterations.
+
+In this implementation, the semiparametric Bayesian estimator
+\(\widehat{\text{AUC}}_{\text{DPM}}\) is computed using posterior
+samples from the Dirichlet process mixture model. Weakly informative
+priors are used to ensure flexibility and stability:
+\(\alpha \sim \text{Gamma}(1, 1)\), \(\mu_l \sim \mathcal{N}(0, 100)\),
+and \(\tau_l = \sigma_l^{-2} \sim \text{Gamma}(0.1, 0.1)\), providing
+vague yet regularized estimates. Stick-breaking variables follow
+\(R_r \sim \text{Beta}(1, \alpha)\), and both groups are modeled
+identically. The truncation level is fixed at \(L = L' = 10\), which
+balances computational efficiency with representational power. Posterior
+inference was based on \textbf{500 MCMC iterations} (100 burn-in and 400
+retained samples), yielding stable AUC estimates across replications.
+
+Although \(\widehat{\text{AUC}}_{\text{DPM}}\) often produced narrower
+credible intervals than competing methods, it was somewhat sensitive to
+prior choices in small-sample scenarios. Despite a higher computational
+cost, this approach remains highly flexible and robust---particularly
+valuable when the biomarker distributions are \textbf{skewed},
+\textbf{heavy-tailed}, or \textbf{multimodal}.
+
+\textbf{Example}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Load formatted dataset}
+\FunctionTok{data}\NormalTok{(DMDmodified)}
+
+\CommentTok{\# Bayesian semiparametric ROC using Dirichlet process mixture of normals}
+\NormalTok{auc }\OtherTok{\textless{}{-}} \FunctionTok{AUC}\NormalTok{(}
+  \AttributeTok{data      =}\NormalTok{ DMDmodified,}
+  \AttributeTok{method    =} \StringTok{"dpm"}\NormalTok{,}
+  \AttributeTok{ci        =} \ConstantTok{TRUE}\NormalTok{,}
+  \AttributeTok{ci\_method =} \StringTok{"dpm"}\NormalTok{,}
+  \AttributeTok{siglevel  =} \FloatTok{0.05}\NormalTok{,}
+  \AttributeTok{boot\_iter =} \DecValTok{1000}
+\NormalTok{)}
+
+\CommentTok{\# Display AUC summary (posterior mean and credible interval)}
+\NormalTok{auc}\SpecialCharTok{$}\NormalTok{summary}
+
+\CommentTok{\# Display DPM{-}based ROC plot (posterior mean ROC with bands)}
+\NormalTok{auc}\SpecialCharTok{$}\NormalTok{plot}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{References}
+
+\begin{itemize}
+\item
+  Erkanli, A., Sung, L., \& Stamey, J. D. (2006). Bayesian
+  semi-parametric ROC curve estimation. \emph{Statistics in Medicine},
+  \textbf{25}, 3905--3928. \url{https://doi.org/10.1002/sim.2496}
+\item
+  Ishwaran, H., \& James, L. F. (2002). Approximate Dirichlet process
+  computing in finite normal mixtures. \emph{Journal of Computational
+  and Graphical Statistics}, \textbf{11}(3), 508--532.
+  \url{https://doi.org/10.1198/106186002411}
+\end{itemize}
+
+\section*{}\label{bb-bayesian-bootstrap-roc-curve}
+\addcontentsline{toc}{section}{}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{\texorpdfstring{\texttt{BB} ~~~~~ Bayesian Bootstrap ROC
+Curve}{BB ~~~~~ Bayesian Bootstrap ROC Curve}}\label{bb-bayesian-bootstrap-roc-curve-1}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+To apply this method, set \texttt{method\ =\ "BB"} in the \texttt{AUC()}
+function. The option \texttt{ci\_method\ =\ "bb"} refers to the
+computation of the Bayesian Bootstrap credible interval, which is the
+only available option for Bayesian Bootstrap inference.
+\texttt{boot\_iter=} refers to the number of bootstrap replications.
+
+\textbf{Usage}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{AUC}\NormalTok{(}
+  \AttributeTok{data      =}\NormalTok{ data,}
+  \AttributeTok{method    =} \StringTok{"BB"}\NormalTok{,}
+  \AttributeTok{ci        =} \ConstantTok{TRUE}\NormalTok{,}
+  \AttributeTok{ci\_method =} \StringTok{"bb"}\NormalTok{,}
+  \AttributeTok{siglevel  =} \FloatTok{0.05}\NormalTok{,}
+  \AttributeTok{boot\_iter =} \DecValTok{1000}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Description}
+
+The \textbf{Bayesian Bootstrap (BB)}, introduced by Rubin (1981),
+provides a \textbf{fully nonparametric Bayesian} method for estimating
+smooth ROC curves and AUC values. Unlike classical bootstrapping, which
+resamples data points, BB assigns \textbf{random Dirichlet weights} to
+observed data, generating a posterior distribution over ROC curves that
+reflects uncertainty without relying on large-sample approximations or
+bandwidth selection.
+
+In empirical ROC estimation, each observation contributes equally
+(weights of \(1/m\) for controls and \(1/n\) for cases). BB replaces
+these fixed weights with random draws from a \textbf{Dirichlet(1,
+\ldots, 1)} distribution. Averaging across replicates yields a smooth
+posterior mean ROC curve, and variation among replicates quantifies
+uncertainty in AUC.
+
+Let \(X = (X_1, \dots, X_m)\) be controls and \(Y = (Y_1, \dots, Y_n)\)
+be cases. For each bootstrap replicate \(b = 1, \dots, B\):
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Draw \((p_1, \dots, p_m) \sim \text{Dirichlet}(1, \dots, 1)\), or
+  equivalently \(p_i = w_i / \sum_j w_j\) with
+  \(w_i \sim \text{Exponential}(1)\).\\
+  Define weighted empirical CDF:\\
+  \[
+     F^{(b)}(u) = \sum_{i=1}^{m} p_i \mathbf{1}(X_i \le u)
+     \]\\
+  Compute placement values:\\
+  \[
+     U_j^{(b)} = 1 - F^{(b)}(Y_j), \quad j = 1, \dots, n
+     \]
+\item
+  Draw \((q_1, \dots, q_n) \sim \text{Dirichlet}(1, \dots, 1)\)\\
+  Construct ROC curve:\\
+  \[
+  ROC_{m,n}^{(b)}(t) = \sum_{j=1}^{n} q_j \mathbf{1}(U_j^{(b)} \le t)
+  \]\\
+  Estimate AUC numerically:\\
+  \[
+  AUC^{(b)} = \int_0^1 ROC_{m,n}^{(b)}(t) \, dt
+  \]
+\item
+  Combine the results from all \(B\) replicates to produce the posterior
+  mean estimates: \[
+       \widehat{\text{ROC}}_{\text{BB}}(t) = \frac{1}{B} \sum_{b=1}^B \text{ROC}_{m,n}^{(b)}(t), \quad \widehat{\text{AUC}}_{\text{BB}} = \frac{1}{B} \sum_{b=1}^B \text{AUC}^{(b)}.
+       \]
+
+  Posterior variance:\\
+  \[
+  \text{Var}(\widehat{AUC}_{\text{BB}}) = \frac{1}{B - 1} \sum_{b=1}^{B} \left(AUC^{(b)} - \widehat{AUC}_{\text{BB}}\right)^2
+  \]
+
+  A \(100(1-\alpha)\%\) credible interval for the AUC is obtained by
+  taking the \(\alpha/2\) and \(1-\alpha/2\) quantiles of the empirical
+  distribution \(\{\text{AUC}^{(1)}, \dots, \text{AUC}^{(B)}\}\).
+\end{enumerate}
+
+The Bayesian Bootstrap generates smooth ROC curves by averaging over
+random weighted distributions, avoiding kernel smoothing or parametric
+assumptions. It is especially useful for small or irregular samples,
+offering robust, data-driven inference with direct posterior uncertainty
+quantification. The method is also computationally efficient, relying on
+simple resampling rather than full MCMC.
+
+\textbf{Example}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Load formatted dataset}
+\FunctionTok{data}\NormalTok{(DMDmodified)}
+
+\CommentTok{\# Bayesian Bootstrap ROC and AUC estimation}
+\NormalTok{auc }\OtherTok{\textless{}{-}} \FunctionTok{AUC}\NormalTok{(}
+  \AttributeTok{data      =}\NormalTok{ DMDmodified,}
+  \AttributeTok{method    =} \StringTok{"BB"}\NormalTok{,}
+  \AttributeTok{ci        =} \ConstantTok{TRUE}\NormalTok{,}
+  \AttributeTok{ci\_method =} \StringTok{"bb"}\NormalTok{,}
+  \AttributeTok{siglevel  =} \FloatTok{0.05}\NormalTok{,}
+  \AttributeTok{boot\_iter =} \DecValTok{1000}
+\NormalTok{)}
+
+\CommentTok{\# Display posterior AUC summary and credible interval}
+\NormalTok{auc}\SpecialCharTok{$}\NormalTok{summary}
+
+\CommentTok{\# Display smooth Bayesian Bootstrap ROC plot}
+\NormalTok{auc}\SpecialCharTok{$}\NormalTok{plot}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{References}
+
+\begin{itemize}
+\item
+  Rubin, D. B. (1981). The Bayesian bootstrap. \emph{Annals of
+  Statistics}, \textbf{9}, 130--134.
+  \url{https://doi.org/10.1214/aos/1176345338}
+\item
+  Gu, Y., Ghosal, S., \& Roy, A. (2008). Bayesian bootstrap for ROC
+  curve estimation. \emph{Bayesian Analysis}, \textbf{3}(3), 659--676.
+  \url{https://doi.org/10.1002/sim.3366}
+\end{itemize}
+
+\end{document}
