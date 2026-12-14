@@ -19,11 +19,11 @@ You can also open all available vignettes with:
 }
 
 \author{
-\strong{Maintainer}: Ruhul Ali Khan \email{ruhulali.khan@gmail.com}
+\strong{Maintainer}: Ruhul Ali Khan \email{ruhulali.khan@gmail.com} (\href{https://orcid.org/0000-0003-1173-8345}{ORCID})
 
 Authors:
 \itemize{
-  \item Ruhul Ali Khan
+  \item Ruhul Ali Khan \email{ruhulali.khan@gmail.com} (\href{https://orcid.org/0000-0003-1173-8345}{ORCID})
   \item Raja Sanjeev Kumar Nakka
   \item Musie Ghebremichael \email{musie_ghebremichael@dfci.harvard.edu}
 }

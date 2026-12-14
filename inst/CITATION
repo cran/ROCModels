@@ -1,0 +1,22 @@
+bibentry(
+  bibtype = "Article",
+  header  = "To cite ROCModels in publications, please use:",
+  title   = "A critical review of {ROC} curve estimation methods for biomedical research with open-source software",
+  author  = c(person("Ruhul Ali", "Khan"),
+              person("Musie", "Ghebremichael")),
+  journal = "Journal of Statistical Computation and Simulation",
+  year    = "2026",
+  pages   = "1--37",
+  doi     = "10.1080/00949655.2026.2769109"
+)
+
+bibentry(
+  bibtype = "Manual",
+  title   = "{ROCModels}: {ROC} Models and {AUC} Estimation",
+  author  = c(person("Ruhul Ali", "Khan"),
+              person("Raja Sanjeev Kumar", "Nakka"),
+              person("Musie", "Ghebremichael")),
+  year    = "2026",
+  note    = paste("R package version", meta$Version),
+  url     = "https://CRAN.R-project.org/package=ROCModels"
+)
